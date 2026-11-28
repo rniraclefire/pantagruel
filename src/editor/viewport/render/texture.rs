@@ -7,7 +7,8 @@ use crate::graphics::Graphics;
 pub enum Texture {
     #[default]
     Pending,
-    Available(egui::TextureId),
+    #[expect(dead_code, reason = "need to keep Frame alive or else it's dropped")]
+    Available(egui::TextureId, Frame),
 }
 
 impl Texture {
@@ -22,7 +23,7 @@ impl Texture {
             Self::Pending => {
                 egui_renderer.register_native_texture(device, &view, wgpu::FilterMode::Linear)
             }
-            Self::Available(id) => {
+            Self::Available(id, _) => {
                 egui_renderer.update_egui_texture_from_wgpu_texture(
                     device,
                     &view,
@@ -32,11 +33,12 @@ impl Texture {
                 *id
             }
         };
-        *self = Self::Available(id);
+
+        *self = Self::Available(id, frame);
     }
 
     pub fn paint(&self, ui: &egui::Ui, rect: egui::Rect) {
-        if let Self::Available(id) = self {
+        if let Self::Available(id, _) = self {
             let uv = egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0));
             ui.painter().image(*id, rect, uv, egui::Color32::WHITE);
         }

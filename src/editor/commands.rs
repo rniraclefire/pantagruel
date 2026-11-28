@@ -31,8 +31,10 @@ impl Command {
                 editor.selection = vec![id];
             }
             Self::Delete(ids) => {
-                editor.place.delete(&ids)?;
-                editor.selection.retain(|id| !ids.contains(id));
+                let result = editor.place.delete(&ids);
+                let place = &editor.place;
+                editor.selection.retain(|&id| place.is_in_game(id));
+                result?;
             }
         }
 

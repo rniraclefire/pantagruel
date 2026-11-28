@@ -2,8 +2,10 @@ use super::document::document;
 use crate::place::{DomVersion, Place};
 use ror::scene::{Playback, Scene, extract::extract, load::Document};
 use std::sync::Arc;
+use std::time::{Duration, Instant};
 
 const PREWARM: f32 = 10.0;
+const REBUILD_INTERVAL: Duration = Duration::from_millis(50);
 
 pub struct Cached {
     pub scene: Arc<Scene>,
@@ -40,24 +42,31 @@ impl Cached {
 }
 
 #[derive(Default)]
-pub enum SceneCache {
-    #[default]
-    Pending,
-    Available(Cached, DomVersion),
+pub struct SceneCache {
+    cached: Option<(Cached, DomVersion, Instant)>,
 }
 
 impl SceneCache {
-    pub fn get(&mut self, place: &Place) -> &Cached {
+    pub fn get(&mut self, place: &Place, ctx: &egui::Context) -> &Cached {
         let version = place.dom_version();
-        if !matches!(self, Self::Available(_, prev) if *prev == version) {
+        let rebuild = match &self.cached {
+            None => true,
+            Some((_, prev, _)) if *prev == version => false,
+            Some((_, _, built)) => {
+                let elapsed = built.elapsed();
+                if elapsed < REBUILD_INTERVAL {
+                    ctx.request_repaint_after(REBUILD_INTERVAL - elapsed);
+                }
+                elapsed >= REBUILD_INTERVAL
+            }
+        };
+
+        if rebuild {
             let document = document(place);
             let scene = Arc::new(extract(&document));
-            *self = Self::Available(Cached { scene, document }, version);
+            self.cached = Some((Cached { scene, document }, version, Instant::now()));
         }
 
-        match self {
-            Self::Available(cached, _) => cached,
-            Self::Pending => unreachable!(),
-        }
+        &self.cached.as_ref().expect("built above").0
     }
 }

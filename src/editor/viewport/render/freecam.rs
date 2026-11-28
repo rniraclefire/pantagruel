@@ -17,7 +17,6 @@ pub struct CameraView {
     pub fov: f32,
 }
 
-#[derive(Default)]
 pub struct Freecam {
     position: Vec3,
     yaw: f32,

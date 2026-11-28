@@ -29,7 +29,7 @@ fn fields(place: &Place, id: ree::InstanceId, search: &Search) -> BTreeMap<Strin
     let class_info = reflection.class(class_id);
     let class_name = &class_info.name;
 
-    for (property_name, _data_type) in ree::record::encode::serialized_properties(class_name) {
+    for (property_name, _) in ree::record::encode::serialized_properties(class_name) {
         if search.is_active() && !search.matches(&property_name) {
             continue;
         }
@@ -42,24 +42,22 @@ fn fields(place: &Place, id: ree::InstanceId, search: &Search) -> BTreeMap<Strin
             continue;
         };
 
-        if matches!(value, ree::Value::Dom(_)) {
+        let Some(info) = reflection.class_property(class_id, property_id) else {
+            continue;
+        };
+
+        if info.is_deprecated() {
             continue;
         }
 
-        let info = reflection.member_by_name(class_name, &property_name);
-
         groups
-            .entry(
-                info.and_then(|info| info.category())
-                    .unwrap_or("Other")
-                    .to_string(),
-            )
+            .entry(info.category().unwrap_or("Other").to_string())
             .or_default()
             .push(Field {
                 label: property_name.to_string(),
                 name: property_id,
                 value: value.clone(),
-                read_only: info.map(|info| info.is_deprecated()).unwrap_or_default(),
+                read_only: info.read_only,
             });
     }
 

@@ -10,7 +10,7 @@ pub struct DockContext<'a> {
 
 pub trait DockWidget {
     fn title(&self) -> egui::WidgetText;
-    fn ui(&mut self, ctx: &mut DockContext<'_>) -> ();
+    fn ui(&mut self, ctx: &mut DockContext<'_>);
 }
 
 pub type BoxedWidget = Box<dyn DockWidget>;
@@ -32,7 +32,7 @@ impl<'a> egui_tiles::Behavior<BoxedWidget> for DockBehavior<'a> {
         let mut ctx = DockContext {
             ui,
             tile_id,
-            state: &mut self.0,
+            state: self.0,
         };
         widget.ui(&mut ctx);
         egui_tiles::UiResponse::None

@@ -40,7 +40,12 @@ impl Browser {
                     open = rfd::FileDialog::default()
                         .add_filter("Roblox Place", &["rbxl"])
                         .save_file()
-                        .map(|path| path.with_extension("rbxl"))
+                        .map(|mut path| {
+                            if path.extension().is_none() {
+                                path.set_extension("rbxl");
+                            }
+                            path
+                        })
                         .and_then(|path| match std::fs::write(&path, TEMPLATE) {
                             Ok(_) => Some(path),
                             Err(err) => {
@@ -53,7 +58,6 @@ impl Browser {
                 if ui.button("Open Place").clicked() {
                     open = rfd::FileDialog::default()
                         .add_filter("Roblox Place", &["rbxl"])
-                        .set_directory("/")
                         .pick_file()
                 }
 

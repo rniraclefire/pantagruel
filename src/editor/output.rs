@@ -8,5 +8,5 @@ impl DockWidget for Output {
         "Output".into()
     }
 
-    fn ui(&mut self, ctx: &mut DockContext<'_>) -> () {}
+    fn ui(&mut self, ctx: &mut DockContext<'_>) {}
 }

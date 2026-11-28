@@ -1,137 +1,37 @@
+mod context;
+mod insert;
 mod rows;
+mod services;
 
 use crate::{
     editor::{
         EditorState,
         commands::Command,
         dock::{DockContext, DockWidget},
+        explorer::{
+            context::context_menu,
+            insert::{InsertPicker, creatable_classes},
+            services::services,
+        },
     },
-    place::Place,
     widgets::{layout::toolbar, search::Search, tree::TreeRow},
 };
 use rows::Row;
 use std::collections::HashSet;
 
-const VISIBLE_SERVICES: &[&str] = &[
-    "Workspace",
-    "Players",
-    "Lighting",
-    "MaterialService",
-    "ReplicatedFirst",
-    "ReplicatedStorage",
-    "ServerScriptService",
-    "ServerStorage",
-    "StarterGui",
-    "StarterPack",
-    "StarterPlayer",
-    "Teams",
-    "SoundService",
-    "TextChatService",
-];
-
-fn services<'a>(
-    dom: &'a ree::Dom,
-    reflection: &'a ree::reflection::Reflection,
-    game: ree::InstanceId,
-) -> impl Iterator<Item = ree::InstanceId> + 'a {
-    VISIBLE_SERVICES
-        .iter()
-        .filter_map(|name| reflection.class_id(name))
-        .filter_map(move |class| dom.find_child_of_class(game, class))
+pub struct Rename {
+    id: ree::InstanceId,
+    text: String,
+    focus: bool,
 }
 
 #[derive(Default)]
 pub struct Explorer {
     search: Search,
+    rename: Option<Rename>,
     expanded: HashSet<ree::InstanceId>,
-}
-
-fn context_menu(
-    ui: &mut egui::Ui,
-    place: &Place,
-    commands: &mut Vec<Command>,
-    id: ree::InstanceId,
-) {
-    if ui.button("Cut").clicked() {
-        // TODO
-    }
-
-    if ui.button("Copy").clicked() {
-        // TODO
-    }
-
-    ui.menu_button("Copy As", |ui| {
-        if ui.button("Copy Path").clicked() {
-            ui.ctx().copy_text(place.full_name(id));
-        }
-
-        if ui.button("Copy as JSON").clicked() {
-            // TODO
-        }
-    });
-
-    if ui.button("Paste Into").clicked() {
-        // TODO
-    }
-
-    if ui.button("Paste Into Original").clicked() {
-        // TODO
-    }
-
-    ui.separator();
-
-    if ui.button("Duplicate").clicked() {
-        // TODO
-    }
-
-    if ui.button("Rename").clicked() {
-        // TODO
-    }
-
-    if ui.button("Delete").clicked() {
-        // TODO
-    }
-
-    ui.separator();
-
-    if ui.button("Insert Object").clicked() {
-        // TODO
-    }
-
-    ui.separator();
-
-    ui.menu_button("Select", |ui| {
-        if ui.button("Children").clicked() {
-            // TODO
-        }
-
-        if ui.button("Descendants").clicked() {
-            // TODO
-        }
-    });
-
-    if ui.button("Expand All").clicked() {
-        // TODO
-    }
-
-    if ui.button("Collapse All").clicked() {
-        // TODO
-    }
-
-    ui.separator();
-
-    let class_name = &place.class_name(id);
-    if ui.button("Open Documentation").clicked() {
-        ui.ctx().open_url(egui::OpenUrl::new_tab(format!(
-            "https://create.roblox.com/docs/reference/engine/classes/{class_name}"
-        )));
-    }
-
-    if ui.button("Open API Reference").clicked() {
-        ui.ctx().open_url(egui::OpenUrl::new_tab(format!(
-            "https://robloxapi.github.io/ref/class/{class_name}.html"
-        )));
-    }
+    insert: Option<InsertPicker>,
+    classes: Vec<Box<str>>,
 }
 
 impl Explorer {
@@ -155,18 +55,51 @@ impl Explorer {
                         continue;
                     };
 
+                    let mut finished = false;
+                    let renaming = self.rename.as_mut().filter(|r| r.id == row.id);
+
                     let out = TreeRow {
                         depth: row.depth,
                         has_children: row.has_children,
                         expanded: filtering || self.expanded.contains(&row.id),
                         selected: selection.contains(&row.id),
                     }
-                    .show(ui, |ui| {
-                        ui.add(egui::Label::new(&*node.name.to_str_lossy()).truncate());
+                    .show(ui, |ui| match renaming {
+                        Some(rename) => {
+                            let edit = ui.text_edit_singleline(&mut rename.text);
+                            if std::mem::take(&mut rename.focus) {
+                                edit.request_focus();
+                            }
+                            if edit.lost_focus() {
+                                if ui.input(|i| i.key_pressed(egui::Key::Enter)) {
+                                    commands.push(Command::Rename {
+                                        id: row.id,
+                                        name: rename.text.clone(),
+                                    });
+                                }
+                                finished = true;
+                            }
+                        }
+                        None => {
+                            ui.add(egui::Label::new(&*node.name.to_str_lossy()).truncate());
+                        }
                     });
 
-                    out.response
-                        .context_menu(|ui| context_menu(ui, place, commands, row.id));
+                    if finished {
+                        self.rename = None;
+                    }
+
+                    out.response.context_menu(|ui| {
+                        context_menu(
+                            ui,
+                            place,
+                            selection,
+                            commands,
+                            &mut self.rename,
+                            &mut self.insert,
+                            row.id,
+                        );
+                    });
 
                     if out.response.clicked() {
                         commands.push(Command::Select(vec![row.id]));
@@ -211,5 +144,28 @@ impl DockWidget for Explorer {
         };
 
         ctx.ui.scope(|ui| self.list(ui, ctx.state, rows));
+
+        if let Some(picker) = &mut self.insert {
+            if self.classes.is_empty() {
+                self.classes = creatable_classes(ctx.state.place.reflection());
+            }
+
+            let first_frame = picker.focus;
+            let shown = egui::Area::new(egui::Id::new("insert_picker"))
+                .order(egui::Order::Foreground)
+                .fixed_pos(picker.pos)
+                .show(ctx.ui.ctx(), |ui| {
+                    egui::Frame::popup(ui.style())
+                        .show(ui, |ui| {
+                            ui.set_width(220.0);
+                            picker.ui(ui, &self.classes, &mut ctx.state.commands)
+                        })
+                        .inner
+                });
+
+            if shown.inner || (!first_frame && shown.response.clicked_elsewhere()) {
+                self.insert = None;
+            }
+        }
     }
 }

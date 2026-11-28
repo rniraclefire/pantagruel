@@ -41,7 +41,7 @@ impl DockWidget for Viewport {
         let view = render::view::request(ui, rect, &camera.view());
         let size = [view.width, view.height];
 
-        let cached = self.scene.get(place);
+        let cached = self.scene.get(place, ui.ctx());
         let animated = cached.animated();
         let scene = if animated {
             cached.at(ui.input(|i| i.time) as f32)

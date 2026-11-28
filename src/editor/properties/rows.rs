@@ -1,4 +1,4 @@
-use crate::widgets::tree::TreeRow;
+use crate::{theme::Theme, widgets::tree::TreeRow};
 use std::rc::Rc;
 
 fn num<T: egui::emath::Numeric>(ui: &mut egui::Ui, n: &mut T, prefix: &str) -> egui::Response {
@@ -52,7 +52,11 @@ pub fn rows(ui: &mut egui::Ui, name_width: f32, label: &str, value: &mut ree::Va
             row(0).show(ui, |ui| {
                 name_cell(ui, label);
                 let mut text = v.to_str_lossy().to_string();
-                changed = ui.text_edit_singleline(&mut text).changed();
+                changed = egui::TextEdit::singleline(&mut text)
+                    .min_size(egui::vec2(0.0, Theme::of(ui).control_height))
+                    .show(ui)
+                    .response
+                    .changed();
                 if changed {
                     *v = text.as_str().into();
                 }

@@ -9,7 +9,6 @@ pub type DomVersion = (u64, u64, u32);
 
 pub struct Place {
     pub emulator: ree::Emulator,
-    pub selection: Vec<ree::InstanceId>,
 }
 
 impl Place {
@@ -23,10 +22,7 @@ impl Place {
         let emulator = ree::Emulator::start(engine, &ree::mount::ProjectSpec::default())
             .map_err(anyhow::Error::msg)?;
 
-        let place = Self {
-            emulator,
-            selection: vec![],
-        };
+        let place = Self { emulator };
 
         ree::project::load_snapshot(place.engine(), path, place.world().game)
             .map_err(anyhow::Error::msg)?;
@@ -150,6 +146,19 @@ impl Place {
                 .map_err(|error| anyhow::anyhow!("couldn't delete: {error:?}"))?;
         }
         Ok(())
+    }
+
+    pub fn is_in_game(&self, id: ree::InstanceId) -> bool {
+        let dom = self.dom();
+        let game = self.world().game;
+        let mut current = Some(id);
+        while let Some(ancestor) = current {
+            if ancestor == game {
+                return true;
+            }
+            current = dom.parent_of(ancestor);
+        }
+        false
     }
 
     pub fn to_weak_dom(&self) -> rbx_dom_weak::WeakDom {
