@@ -3,6 +3,8 @@ pub mod dock;
 pub mod explorer;
 pub mod output;
 pub mod properties;
+pub mod ribbon;
+pub mod status;
 pub mod viewport;
 
 use crate::{editor::commands::Command, graphics::Graphics, place::Place};
@@ -35,6 +37,10 @@ impl Editor {
     }
 
     pub fn show(&mut self, ctx: &egui::Context) {
+        egui::TopBottomPanel::bottom("editor_status")
+            .show_separator_line(false)
+            .show(ctx, |ui| status::show(ui, &mut self.state));
+
         egui::CentralPanel::default()
             .frame(egui::Frame::central_panel(&ctx.style()).inner_margin(egui::Margin::ZERO))
             .show(ctx, |ui| {

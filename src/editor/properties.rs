@@ -30,6 +30,8 @@ fn fields(place: &Place, id: ree::InstanceId, search: &Search) -> BTreeMap<Strin
     let class_name = &class_info.name;
 
     for (property_name, _) in ree::record::encode::serialized_properties(class_name) {
+        // ❤️ Continue
+
         if search.is_active() && !search.matches(&property_name) {
             continue;
         }
@@ -57,7 +59,7 @@ fn fields(place: &Place, id: ree::InstanceId, search: &Search) -> BTreeMap<Strin
                 label: property_name.to_string(),
                 name: property_id,
                 value: value.clone(),
-                read_only: info.read_only,
+                read_only: info.read_only && !info.serialized,
             });
     }
 
@@ -132,7 +134,7 @@ impl DockWidget for Properties {
                     for field in fields {
                         let changed = ui
                             .add_enabled_ui(!field.read_only, |ui| {
-                                rows(ui, name_width, &field.label, &mut field.value)
+                                rows(ui, ctx.state, name_width, &field.label, &mut field.value)
                             })
                             .inner;
 

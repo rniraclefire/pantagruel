@@ -1,4 +1,4 @@
-use crate::{theme::Theme, widgets::tree::TreeRow};
+use crate::{editor::EditorState, theme::Theme, widgets::tree::TreeRow};
 use std::rc::Rc;
 
 fn num<T: egui::emath::Numeric>(ui: &mut egui::Ui, n: &mut T, prefix: &str) -> egui::Response {
@@ -10,7 +10,13 @@ fn num<T: egui::emath::Numeric>(ui: &mut egui::Ui, n: &mut T, prefix: &str) -> e
     )
 }
 
-pub fn rows(ui: &mut egui::Ui, name_width: f32, label: &str, value: &mut ree::Value) -> bool {
+pub fn rows(
+    ui: &mut egui::Ui,
+    state: &EditorState,
+    name_width: f32,
+    label: &str,
+    value: &mut ree::Value,
+) -> bool {
     let row_height = TreeRow::height(ui);
 
     let row = |depth| TreeRow {
@@ -101,6 +107,25 @@ pub fn rows(ui: &mut egui::Ui, name_width: f32, label: &str, value: &mut ree::Va
             }
         }
 
+        ree::Value::EnumItem(v) => {
+            let reflection = state.place.reflection();
+            let info = reflection.enum_item_info(*v);
+            let before = *v;
+
+            row(0).show(ui, |ui| {
+                name_cell(ui, label);
+                egui::ComboBox::from_id_salt(label)
+                    .selected_text(&*info.name)
+                    .show_ui(ui, |ui| {
+                        for &item in &reflection.enums[info.enum_type as usize].items {
+                            ui.selectable_value(v, item, &*reflection.enum_item_info(item).name);
+                        }
+                    });
+            });
+
+            changed = *v != before;
+        }
+
         ree::Value::Dom(v) => match Rc::make_mut(v) {
             rbx_dom_weak::types::Variant::CFrame(cf) => {
                 row(0).show(ui, |ui| {
@@ -136,6 +161,44 @@ pub fn rows(ui: &mut egui::Ui, name_width: f32, label: &str, value: &mut ree::Va
                     changed = (num(ui, &mut v.scale, "Scale ") | num(ui, &mut v.offset, "Offset "))
                         .changed();
                 });
+            }
+
+            rbx_dom_weak::types::Variant::EnumItem(v) => {
+                let reflection = state.place.reflection();
+                let Some(enum_info) = reflection.enum_by_name(&v.ty) else {
+                    row(0).show(ui, |ui| {
+                        name_cell(ui, label);
+                        ui.weak(format!("{v:?}"));
+                    });
+                    return changed;
+                };
+
+                let before = v.value;
+                let current = enum_info
+                    .items
+                    .iter()
+                    .map(|&item| reflection.enum_item_info(item))
+                    .find(|info| info.value as u32 == v.value)
+                    .map(|info| info.name.to_string())
+                    .unwrap_or_else(|| v.value.to_string());
+
+                row(0).show(ui, |ui| {
+                    name_cell(ui, label);
+                    egui::ComboBox::from_id_salt(label)
+                        .selected_text(current)
+                        .show_ui(ui, |ui| {
+                            for &item in &enum_info.items {
+                                let item_info = reflection.enum_item_info(item);
+                                ui.selectable_value(
+                                    &mut v.value,
+                                    item_info.value as u32,
+                                    &*item_info.name,
+                                );
+                            }
+                        });
+                });
+
+                changed = v.value != before;
             }
 
             unknown => {
