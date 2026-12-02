@@ -1,5 +1,5 @@
 [package]
-name = "pantagruel"
+name = "prometheus"
 version = "0.1.0"
 edition = "2024"
 
@@ -8,9 +8,9 @@ anyhow.workspace = true
 egui.workspace = true
 egui_extras.workspace = true
 eframe.workspace = true
-pantagruel_browser.workspace = true
-pantagruel_editor.workspace = true
-pantagruel_ui.workspace = true
+prometheus_browser.workspace = true
+prometheus_editor.workspace = true
+prometheus_ui.workspace = true
 wgpu.workspace = true
 
 [lints]

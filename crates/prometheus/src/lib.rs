@@ -1,5 +1,5 @@
-use pantagruel_browser::Browser;
-use pantagruel_ui::theme::Theme;
+use prometheus_browser::Browser;
+use prometheus_ui::theme::Theme;
 
 pub enum Screen {
     Browser(Browser),
@@ -13,7 +13,7 @@ pub struct App {
 impl App {
     pub fn new(cc: &eframe::CreationContext) -> Self {
         egui_extras::install_image_loaders(&cc.egui_ctx);
-        pantagruel_ui::fonts::install(&cc.egui_ctx);
+        prometheus_ui::fonts::install(&cc.egui_ctx);
         Theme::default().install(&cc.egui_ctx);
 
         Self {

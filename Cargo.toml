@@ -27,12 +27,12 @@ rfd = "0.18.0"
 serde = { version = "1.0.219", features = ["derive"] }
 serde_json = "=1.0.145"
 
-# Pantagruel
-pantagruel_browser = { path = "crates/pantagruel_browser" }
-pantagruel_editor = { path = "crates/pantagruel_editor" }
-pantagruel_place = { path = "crates/pantagruel_place" }
-pantagruel_viewport = { path = "crates/pantagruel_viewport" }
-pantagruel_ui = { path = "crates/pantagruel_ui" }
+# Prometheus
+prometheus_browser = { path = "crates/prometheus_browser" }
+prometheus_editor = { path = "crates/prometheus_editor" }
+prometheus_place = { path = "crates/prometheus_place" }
+prometheus_viewport = { path = "crates/prometheus_viewport" }
+prometheus_ui = { path = "crates/prometheus_ui" }
 
 # Egui
 egui = "=0.33.3"

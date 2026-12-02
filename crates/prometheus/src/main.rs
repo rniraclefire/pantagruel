@@ -1,4 +1,4 @@
-use pantagruel::App;
+use prometheus::App;
 
 fn main() -> anyhow::Result<()> {
     eframe::run_native(

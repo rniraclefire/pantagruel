@@ -1,12 +1,12 @@
-# Pantagruel
+# Prometheus
 
 ![Thumbnail](./.github/assets/thumb.png)
 
 An alternative editor for Roblox developers.
 
-Pantagruel is the official successor to
+Prometheus is the official successor to
 [Gargantuan (C++, discontinued)](https://github.com/rniraclefire/gargantuan).
-In Interstellar, Pantagruel orbits Gargantua(n).
+In Interstellar, Prometheus orbits Gargantua(n).
 
 > [!WARNING]
 >
@@ -29,7 +29,7 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-Pantagruel was made possible, and builds upon
+Prometheus was made possible, and builds upon
 [Anime Vanguard's](https://github.com/Anime-Vanguards) ror-ree-rur stack.
 
 Roblox and Roblox Studio are trademarks of Roblox Corporation. Luau is a

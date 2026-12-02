@@ -1,5 +1,5 @@
 [package]
-name = "pantagruel_viewport"
+name = "prometheus_browser"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -7,3 +7,7 @@ license.workspace = true
 authors.workspace = true
 
 [dependencies]
+egui.workspace = true
+prometheus_ui.workspace = true
+rfd.workspace = true
+log.workspace = true

@@ -1722,50 +1722,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "pantagruel"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "eframe",
- "egui",
- "egui_extras",
- "pantagruel_browser",
- "pantagruel_editor",
- "pantagruel_ui",
- "wgpu",
-]
-
-[[package]]
-name = "pantagruel_browser"
-version = "0.1.0"
-dependencies = [
- "egui",
- "log",
- "pantagruel_ui",
- "rfd",
-]
-
-[[package]]
-name = "pantagruel_editor"
-version = "0.1.0"
-
-[[package]]
-name = "pantagruel_place"
-version = "0.1.0"
-
-[[package]]
-name = "pantagruel_ui"
-version = "0.1.0"
-dependencies = [
- "egui",
- "egui-phosphor",
-]
-
-[[package]]
-name = "pantagruel_viewport"
-version = "0.1.0"
-
-[[package]]
 name = "parking_lot"
 version = "0.12.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1974,6 +1930,50 @@ name = "profiling"
 version = "1.0.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3d595e54a326bc53c1c197b32d295e14b169e3cfeaa8dc82b529f947fba6bcf5"
+
+[[package]]
+name = "prometheus"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "eframe",
+ "egui",
+ "egui_extras",
+ "prometheus_browser",
+ "prometheus_editor",
+ "prometheus_ui",
+ "wgpu",
+]
+
+[[package]]
+name = "prometheus_browser"
+version = "0.1.0"
+dependencies = [
+ "egui",
+ "log",
+ "prometheus_ui",
+ "rfd",
+]
+
+[[package]]
+name = "prometheus_editor"
+version = "0.1.0"
+
+[[package]]
+name = "prometheus_place"
+version = "0.1.0"
+
+[[package]]
+name = "prometheus_ui"
+version = "0.1.0"
+dependencies = [
+ "egui",
+ "egui-phosphor",
+]
+
+[[package]]
+name = "prometheus_viewport"
+version = "0.1.0"
 
 [[package]]
 name = "pxfm"

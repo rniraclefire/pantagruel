@@ -1,5 +1,5 @@
 [package]
-name = "pantagruel_place"
+name = "prometheus_place"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

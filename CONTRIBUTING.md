@@ -11,7 +11,7 @@
 
 - Don't bother `pub use`-ing, autocomplete is plenty
 - Usually refer to external crates by path: `egui::Path`
-- `use` Pantagruel's own members
+- `use` Prometheus's own members
 - Group imports into one block
 
 ### Egui

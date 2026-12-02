@@ -1,6 +1,6 @@
 use crate::sort::Sort;
 use log::error;
-use pantagruel_ui::{button::Button, icons, text_field::TextField, theme::Theme, toolbar::Toolbar};
+use prometheus_ui::{button::Button, icons, text_field::TextField, theme::Theme, toolbar::Toolbar};
 use std::path::PathBuf;
 
 pub mod banner;

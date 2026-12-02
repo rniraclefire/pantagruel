@@ -1,4 +1,4 @@
-use pantagruel_ui::cover_image::CoverImage;
+use prometheus_ui::cover_image::CoverImage;
 
 const BANNER_CAPTION: &str = "'Citadel of Windblown Abyss' by Miantoz1980";
 const BANNER_CAPTION_URL: &str = "https://www.roblox.com/games/98711678607105/";
