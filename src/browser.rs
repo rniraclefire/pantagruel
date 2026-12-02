@@ -2,7 +2,13 @@ use std::path::PathBuf;
 
 use log::error;
 
-use crate::{theme::Theme, widgets::layout::toolbar};
+use crate::{
+    theme::Theme,
+    widgets::{
+        layout::{toolbar, toolbar_separator},
+        text_field::text_field,
+    },
+};
 
 pub static TEMPLATE: &[u8] = include_bytes!("../assets/template.rbxl");
 
@@ -34,6 +40,33 @@ impl Browser {
         let style = ctx.style();
         let frame = egui::Frame::new().fill(style.visuals.panel_fill);
 
+        egui::TopBottomPanel::top("browser_banner")
+            .frame(frame)
+            .show(ctx, |ui| {
+                let banner = ui.add(
+                    egui::Image::new(egui::include_image!("../assets/banner.png"))
+                        .fit_to_exact_size(egui::vec2(ui.available_width(), 180.0))
+                        .show_loading_spinner(true),
+                );
+
+                let mut overlay = ui.new_child(
+                    egui::UiBuilder::new()
+                        .max_rect(banner.rect)
+                        .layout(egui::Layout::right_to_left(egui::Align::Max)),
+                );
+
+                overlay.visuals_mut().hyperlink_color = egui::Color32::from_white_alpha(120);
+
+                egui::Frame::new()
+                    .inner_margin(ui.spacing().window_margin)
+                    .show(&mut overlay, |ui| {
+                        ui.hyperlink_to(
+                            "From 'Tower of Complexity and Volatility'",
+                            "https://www.roblox.com/games/18276078701/",
+                        );
+                    });
+            });
+
         egui::CentralPanel::default().frame(frame).show(ctx, |ui| {
             toolbar(ui, |ui| {
                 if ui.button("New Place").clicked() {
@@ -61,11 +94,8 @@ impl Browser {
                         .pick_file()
                 }
 
-                ui.separator();
-
-                egui::TextEdit::singleline(&mut self.search)
+                text_field(ui, &mut self.search)
                     .hint_text("Search places")
-                    .min_size(egui::vec2(0.0, Theme::of(ui).control_height))
                     .show(ui);
 
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
@@ -78,8 +108,6 @@ impl Browser {
                         });
 
                     ui.label("Sort by");
-
-                    ui.separator();
 
                     egui::ComboBox::from_id_salt("browser_view")
                         .selected_text(format!("{:?}", self.view))

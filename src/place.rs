@@ -106,26 +106,73 @@ impl Place {
         .map_err(|error| anyhow::anyhow!("couldn't insert {class}: {error:?}"))
     }
 
-    pub fn set(&self, id: ree::InstanceId, name: ree::NameId, value: ree::Value) -> bool {
-        ree::instance::raw_set(
-            &mut self.state_mut(),
-            self.reflection(),
-            &self.hooks(),
-            id,
-            name,
-            value,
-        )
+    pub fn get(&self, id: ree::InstanceId, name: ree::NameId) -> Option<ree::Value> {
+        let engine = &self.emulator.engine;
+        let lua: &ree::mlua::Lua = &self.emulator.lua;
+        let getter = engine
+            .behaviors
+            .borrow()
+            .find_getter(&engine.reflection, self.class_id(id), name)
+            .cloned();
+
+        match getter {
+            Some(getter) => getter(lua, engine, id)
+                .ok()
+                .map(|value| ree::lua::convert::from_lua(&value)),
+            None => self.dom().raw_get(id, name).cloned(),
+        }
+    }
+
+    pub fn set(
+        &self,
+        id: ree::InstanceId,
+        name: ree::NameId,
+        value: ree::Value,
+    ) -> anyhow::Result<()> {
+        let engine = &self.emulator.engine;
+        let lua: &ree::mlua::Lua = &self.emulator.lua;
+        let setter = engine
+            .behaviors
+            .borrow()
+            .find_setter(&engine.reflection, self.class_id(id), name)
+            .cloned();
+
+        match setter {
+            Some(setter) => {
+                let value = ree::lua::convert::to_lua(lua, engine, &value)
+                    .map_err(|error| anyhow::anyhow!("{error}"))?;
+                setter(lua, engine, id, value).map_err(|flow| anyhow::anyhow!("{flow:?}"))?;
+            }
+            None => {
+                ree::instance::raw_set(
+                    &mut self.state_mut(),
+                    self.reflection(),
+                    &self.hooks(),
+                    id,
+                    name,
+                    value,
+                );
+            }
+        }
+
+        Ok(())
     }
 
     pub fn get_as<T: DataType>(&self, id: ree::InstanceId, property: &str) -> Option<T> {
         let name = self.reflection().name_id(property)?;
-        T::from_value(self.dom().raw_get(id, name)?)
+        T::from_value(&self.get(id, name)?)
     }
 
-    pub fn set_as<T: DataType>(&self, id: ree::InstanceId, property: &str, value: T) -> bool {
-        let Some(name) = self.reflection().name_id(property) else {
-            return false;
-        };
+    pub fn set_as<T: DataType>(
+        &self,
+        id: ree::InstanceId,
+        property: &str,
+        value: T,
+    ) -> anyhow::Result<()> {
+        let name = self
+            .reflection()
+            .name_id(property)
+            .ok_or_else(|| anyhow::anyhow!("no {property} property"))?;
         self.set(id, name, value.into_value())
     }
 
@@ -134,8 +181,7 @@ impl Place {
             .reflection()
             .name_id("Name")
             .ok_or_else(|| anyhow::anyhow!("no Name property"))?;
-        self.set(id, name_id, ree::Value::String(name.into()));
-        Ok(())
+        self.set(id, name_id, ree::Value::String(name.into()))
     }
 
     pub fn delete(&self, ids: &[ree::InstanceId]) -> anyhow::Result<()> {
@@ -146,6 +192,39 @@ impl Place {
                 .map_err(|error| anyhow::anyhow!("couldn't delete: {error:?}"))?;
         }
         Ok(())
+    }
+
+    pub fn reparent(&self, ids: &[ree::InstanceId], parent: ree::InstanceId) -> anyhow::Result<()> {
+        let mut state = self.state_mut();
+        let hooks = self.hooks();
+        for &id in ids {
+            ree::instance::set_parent(&mut state, self.reflection(), &hooks, id, Some(parent))
+                .map_err(|error| anyhow::anyhow!("couldn't move: {error:?}"))?;
+        }
+        Ok(())
+    }
+
+    pub fn can_reparent(&self, id: ree::InstanceId) -> bool {
+        let dom = self.dom();
+        let Some(instance) = dom.get(id) else {
+            return false;
+        };
+        let class = self.reflection().class(instance.class);
+        !class.service
+            && class.parent_lock != ree::reflection::ParentLock::Class
+            && !instance.has(ree::dom::flags::PARENT_LOCKED)
+    }
+
+    pub fn is_descendant_of(&self, id: ree::InstanceId, ancestor: ree::InstanceId) -> bool {
+        self.dom().is_descendant_of(id, ancestor)
+    }
+
+    pub fn is_a(&self, id: ree::InstanceId, class: &str) -> bool {
+        self.reflection().is_a(self.class_id(id), class)
+    }
+
+    pub fn exists(&self, id: ree::InstanceId) -> bool {
+        self.dom().get(id).is_some()
     }
 
     pub fn is_in_game(&self, id: ree::InstanceId) -> bool {

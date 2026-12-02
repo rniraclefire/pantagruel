@@ -1,7 +1,10 @@
 mod app;
 mod browser;
 mod editor;
+mod fonts;
 mod graphics;
+mod logging;
+mod math;
 mod place;
 mod settings;
 mod theme;
@@ -11,7 +14,7 @@ use eframe::egui_wgpu;
 use std::sync::Arc;
 
 fn main() -> eframe::Result {
-    env_logger::init();
+    logging::init();
 
     let gpu = Arc::new(ror::render::gpu::Gpu::new().expect("no usable GPU"));
     gpu.device.set_device_lost_callback(|reason, message| {

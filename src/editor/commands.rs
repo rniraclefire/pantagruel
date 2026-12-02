@@ -1,4 +1,4 @@
-use crate::editor::EditorState;
+use crate::editor::Session;
 
 pub enum Command {
     Select(Vec<ree::InstanceId>),
@@ -16,26 +16,29 @@ pub enum Command {
         class: String,
     },
     Delete(Vec<ree::InstanceId>),
+    Reparent {
+        ids: Vec<ree::InstanceId>,
+        parent: ree::InstanceId,
+    },
 }
 
 impl Command {
-    pub fn run(self, editor: &mut EditorState) -> anyhow::Result<()> {
+    pub fn run(self, session: &mut Session) -> anyhow::Result<()> {
         match self {
-            Self::Select(ids) => editor.selection = ids,
-            Self::SetProperty { id, name, value } => {
-                editor.place.set(id, name, value);
-            }
-            Self::Rename { id, name } => editor.place.rename(id, &name)?,
+            Self::Select(ids) => session.selection = ids,
+            Self::SetProperty { id, name, value } => session.place.set(id, name, value)?,
+            Self::Rename { id, name } => session.place.rename(id, &name)?,
             Self::Insert { parent, class } => {
-                let id = editor.place.insert(parent, &class)?;
-                editor.selection = vec![id];
+                let id = session.place.insert(parent, &class)?;
+                session.selection = vec![id];
             }
             Self::Delete(ids) => {
-                let result = editor.place.delete(&ids);
-                let place = &editor.place;
-                editor.selection.retain(|&id| place.is_in_game(id));
+                let result = session.place.delete(&ids);
+                let place = &session.place;
+                session.selection.retain(|&id| place.is_in_game(id));
                 result?;
             }
+            Self::Reparent { ids, parent } => session.place.reparent(&ids, parent)?,
         }
 
         Ok(())

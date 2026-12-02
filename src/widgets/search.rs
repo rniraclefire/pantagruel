@@ -1,4 +1,4 @@
-use crate::theme::Theme;
+use crate::widgets::text_field::text_field;
 
 #[derive(Default)]
 pub struct Search {
@@ -7,12 +7,10 @@ pub struct Search {
 
 impl Search {
     pub fn ui(&mut self, ui: &mut egui::Ui, hint: impl Into<egui::WidgetText>) -> egui::Response {
-        ui.add(
-            egui::TextEdit::singleline(&mut self.query)
-                .hint_text(hint)
-                .min_size(egui::vec2(0.0, Theme::of(ui).control_height))
-                .desired_width(f32::INFINITY),
-        )
+        let edit = text_field(ui, &mut self.query)
+            .hint_text(hint)
+            .desired_width(f32::INFINITY);
+        ui.add(edit)
     }
 
     pub fn is_active(&self) -> bool {

@@ -1,40 +1,51 @@
-use crate::editor::{
-    EditorState, explorer::Explorer, output::Output, properties::Properties, viewport::Viewport,
+use crate::{
+    editor::{
+        Session,
+        panels::{Explorer, Output, Properties, Viewport},
+        session::Outbox,
+    },
+    theme::Theme,
 };
 
-pub struct DockContext<'a> {
+pub struct PanelContext<'a> {
     pub tile_id: egui_tiles::TileId,
     pub ui: &'a mut egui::Ui,
-    pub state: &'a mut EditorState,
+    pub session: &'a Session,
+    pub outbox: &'a mut Outbox,
 }
 
-pub trait DockWidget {
+pub trait Panel {
     fn title(&self) -> egui::WidgetText;
-    fn ui(&mut self, ctx: &mut DockContext<'_>);
+    fn ui(&mut self, ctx: &mut PanelContext<'_>);
 }
 
-pub type BoxedWidget = Box<dyn DockWidget>;
-pub type Dock = egui_tiles::Tree<BoxedWidget>;
+pub type BoxedPanel = Box<dyn Panel>;
+pub type Dock = egui_tiles::Tree<BoxedPanel>;
 
-pub struct DockBehavior<'a>(pub &'a mut EditorState);
+pub struct DockBehavior<'a> {
+    pub session: &'a Session,
+    pub outbox: &'a mut Outbox,
+    pub theme: &'a Theme,
+}
 
-impl<'a> egui_tiles::Behavior<BoxedWidget> for DockBehavior<'a> {
-    fn tab_title_for_pane(&mut self, widget: &BoxedWidget) -> egui::WidgetText {
-        widget.title()
+impl<'a> egui_tiles::Behavior<BoxedPanel> for DockBehavior<'a> {
+    fn tab_title_for_pane(&mut self, panel: &BoxedPanel) -> egui::WidgetText {
+        panel.title()
     }
 
     fn pane_ui(
         &mut self,
         ui: &mut egui::Ui,
         tile_id: egui_tiles::TileId,
-        widget: &mut BoxedWidget,
+        panel: &mut BoxedPanel,
     ) -> egui_tiles::UiResponse {
-        let mut ctx = DockContext {
+        let mut ctx = PanelContext {
             ui,
             tile_id,
-            state: self.0,
+            session: self.session,
+            outbox: &mut *self.outbox,
         };
-        widget.ui(&mut ctx);
+        panel.ui(&mut ctx);
         egui_tiles::UiResponse::None
     }
 
@@ -48,11 +59,26 @@ impl<'a> egui_tiles::Behavior<BoxedWidget> for DockBehavior<'a> {
     fn tab_outline_stroke(
         &self,
         _visuals: &egui::Visuals,
-        _tiles: &egui_tiles::Tiles<BoxedWidget>,
+        _tiles: &egui_tiles::Tiles<BoxedPanel>,
         _tile_id: egui_tiles::TileId,
         _state: &egui_tiles::TabState,
     ) -> egui::Stroke {
         egui::Stroke::NONE
+    }
+
+    fn gap_width(&self, _style: &egui::Style) -> f32 {
+        self.theme.gap
+    }
+
+    fn tab_bar_hline_stroke(&self, _visuals: &egui::Visuals) -> egui::Stroke {
+        self.theme.border_stroke()
+    }
+
+    fn resize_stroke(&self, style: &egui::Style, state: egui_tiles::ResizeState) -> egui::Stroke {
+        match state {
+            egui_tiles::ResizeState::Idle => self.theme.border_stroke(),
+            _ => style.visuals.widgets.hovered.fg_stroke,
+        }
     }
 }
 
@@ -62,7 +88,7 @@ pub fn default_dock() -> Dock {
 
     use egui_tiles::{Linear, LinearDir};
 
-    let mut tiles = egui_tiles::Tiles::<BoxedWidget>::default();
+    let mut tiles = egui_tiles::Tiles::<BoxedPanel>::default();
 
     let viewport = tiles.insert_pane(Box::new(Viewport::default()));
     let explorer = tiles.insert_pane(Box::new(Explorer::default()));

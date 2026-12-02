@@ -85,20 +85,3 @@ impl DataType for rbx_dom_weak::types::CFrame {
         ree::Value::Dom(Variant::CFrame(self).into())
     }
 }
-
-pub fn cframe(position: [f32; 3], rows: [[f32; 3]; 3]) -> rbx_dom_weak::types::CFrame {
-    let v = |[x, y, z]: [f32; 3]| rbx_dom_weak::types::Vector3::new(x, y, z);
-    rbx_dom_weak::types::CFrame::new(
-        v(position),
-        rbx_dom_weak::types::Matrix3::new(v(rows[0]), v(rows[1]), v(rows[2])),
-    )
-}
-
-pub fn to_glam(cf: rbx_dom_weak::types::CFrame) -> (glam::Vec3, glam::Mat3) {
-    let v = |v: rbx_dom_weak::types::Vector3| glam::Vec3::new(v.x, v.y, v.z);
-    let o = cf.orientation;
-    (
-        v(cf.position),
-        glam::Mat3::from_cols(v(o.x), v(o.y), v(o.z)).transpose(),
-    )
-}

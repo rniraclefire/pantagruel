@@ -207,6 +207,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "arraydeque"
+version = "0.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7d902e3d592a523def97af8f317b08ce16b7ab854c1985a0c671e6f15cebc236"
+
+[[package]]
 name = "arrayref"
 version = "0.3.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -231,6 +237,29 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0bb44936d800fea8f016d7f2311c6a4f97aebd5dc86f09906139ec848cf3a46f"
 dependencies = [
  "libloading",
+]
+
+[[package]]
+name = "atk"
+version = "0.19.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "780a62f5d3373a8461bdc9258527bd03fe9299779446681199005712b24cc1d7"
+dependencies = [
+ "atk-sys",
+ "glib",
+ "libc",
+]
+
+[[package]]
+name = "atk-sys"
+version = "0.19.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "56fd0f13d1dedae306538653b8e42034a2260d1ac3ee920e7a5c31475d7184a5"
+dependencies = [
+ "glib-sys",
+ "gobject-sys",
+ "libc",
+ "system-deps",
 ]
 
 [[package]]
@@ -400,6 +429,29 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
 
 [[package]]
+name = "cairo-rs"
+version = "0.22.11"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "62bf7f026ae17fe688938438ec1da2b69f69832f1428a17258f6ee9a7f6e1815"
+dependencies = [
+ "bitflags 2.13.1",
+ "cairo-sys-rs",
+ "glib",
+ "libc",
+]
+
+[[package]]
+name = "cairo-sys-rs"
+version = "0.22.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ee548131103ad8f698c6725669647b9c757b3b66992dd6a026037596417bee21"
+dependencies = [
+ "glib-sys",
+ "libc",
+ "system-deps",
+]
+
+[[package]]
 name = "calloop"
 version = "0.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -469,6 +521,16 @@ dependencies = [
  "jobserver",
  "libc",
  "shlex",
+]
+
+[[package]]
+name = "cfg-expr"
+version = "0.20.11"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "edd44d82755fb9210fb10d9daf8dd7e522da0efe1d5f263cffc5db07725663ff"
+dependencies = [
+ "smallvec",
+ "target-lexicon",
 ]
 
 [[package]]
@@ -705,6 +767,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "core_detect"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7f8f80099a98041a3d1622845c271458a2d73e688351bf3cb999266764b81d48"
+
+[[package]]
 name = "core_maths"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -738,6 +806,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9481c1c90cbf2ac953f07c8d4a58aa3945c425b7185c9154d67a65e4230da511"
 dependencies = [
  "cfg-if 1.0.4",
+]
+
+[[package]]
+name = "crossbeam-channel"
+version = "0.5.17"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "98b0cc327b5bc766e7fda9c9260cc0fa81b43a8e240440422dff70788e3f9ef1"
+dependencies = [
+ "crossbeam-utils",
 ]
 
 [[package]]
@@ -1187,6 +1264,7 @@ dependencies = [
  "ahash",
  "egui",
  "enum-map",
+ "image",
  "log",
  "mime_guess2",
  "profiling",
@@ -1243,6 +1321,20 @@ name = "encode_unicode"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "34aa73646ffb006b8f5147f3dc182bd4bcb190227ce861fc4a4844bf8e3cb2c0"
+
+[[package]]
+name = "encoding_rs"
+version = "0.8.44"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "89253175e704ab869b04f9db224d38630e0211a53841a79181deae0889e169f5"
+dependencies = [
+ "cfg-if 1.0.4",
+ "core_detect",
+ "multiversion_no_op",
+ "rustversion",
+ "scopeguard",
+ "simdutf8",
+]
 
 [[package]]
 name = "enum-map"
@@ -1381,6 +1473,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "field-offset"
+version = "0.3.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "38e2275cc4e4fc009b0669731a1e5ab7ebf11f469eaede2bab9309a5b4d6057f"
+dependencies = [
+ "memoffset",
+ "rustc_version",
+]
+
+[[package]]
 name = "find-msvc-tools"
 version = "0.1.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1485,10 +1587,47 @@ dependencies = [
 ]
 
 [[package]]
+name = "futures-channel"
+version = "0.3.33"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "262590f4fe6afeb0bc83be1daa64e52657fe185690a958af7f3ad0e92085c5ae"
+dependencies = [
+ "futures-core",
+]
+
+[[package]]
 name = "futures-core"
 version = "0.3.33"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2cd50c473c80f6d7c3670a752354b8e569b1a7cbfdc0419ec88e5edad85e0dc7"
+
+[[package]]
+name = "futures-executor"
+version = "0.3.33"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6754879cc9f2c66f88c6e5c35344bb0bdb0708b0352b1201815667c7eabc7458"
+dependencies = [
+ "futures-core",
+ "futures-task",
+ "futures-util",
+]
+
+[[package]]
+name = "futures-io"
+version = "0.3.34"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "53c0fa8157de1303bfffdaa1cc2a673bfffb60102f76b0ef4441659124373fed"
+
+[[package]]
+name = "futures-macro"
+version = "0.3.33"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2d6d3cde68c518367be28956066ddfef33813991b77a55005a69dae04bf3b10b"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
 
 [[package]]
 name = "futures-task"
@@ -1503,9 +1642,67 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a77a90a256fce34da66415271e30f94ee91c57b04b8a2c042d9cf3220179deaa"
 dependencies = [
  "futures-core",
+ "futures-macro",
  "futures-task",
  "pin-project-lite",
  "slab",
+]
+
+[[package]]
+name = "gdk"
+version = "0.19.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "50b79a7fa8b0e9fe6c77118e48cc00a23eb41052c190434d9cda7746418efca6"
+dependencies = [
+ "cairo-rs",
+ "gdk-pixbuf",
+ "gdk-sys",
+ "gio",
+ "glib",
+ "libc",
+ "pango",
+]
+
+[[package]]
+name = "gdk-pixbuf"
+version = "0.22.11"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "aabb44971913eb9f7bf6747f6e88889386007d8ce8cfd1ca2735751b664e7079"
+dependencies = [
+ "gdk-pixbuf-sys",
+ "gio",
+ "glib",
+ "libc",
+]
+
+[[package]]
+name = "gdk-pixbuf-sys"
+version = "0.22.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9d5209294ba3775f9b650bf78bfadeba4332089f2329b3e2f6ce0a4957a45bff"
+dependencies = [
+ "gio-sys",
+ "glib-sys",
+ "gobject-sys",
+ "libc",
+ "system-deps",
+]
+
+[[package]]
+name = "gdk-sys"
+version = "0.19.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "463ac2e2f204918dcaeb3c34810bd7fe94448d2b8d4fa13a5ab45a4fc3e88e50"
+dependencies = [
+ "cairo-sys-rs",
+ "gdk-pixbuf-sys",
+ "gio-sys",
+ "glib-sys",
+ "gobject-sys",
+ "libc",
+ "pango-sys",
+ "pkg-config",
+ "system-deps",
 ]
 
 [[package]]
@@ -1573,6 +1770,36 @@ dependencies = [
 ]
 
 [[package]]
+name = "gio"
+version = "0.22.11"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "536990682bab3b8bf68a78d298ccae69702a114290b096edf2bec6eb2e4013b3"
+dependencies = [
+ "futures-channel",
+ "futures-core",
+ "futures-io",
+ "futures-util",
+ "gio-sys",
+ "glib",
+ "libc",
+ "pin-project-lite",
+ "smallvec",
+]
+
+[[package]]
+name = "gio-sys"
+version = "0.22.11"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b9c253490f9a475047f109bf6ccb68c407e9d186b7bfab01849188f4e669e669"
+dependencies = [
+ "glib-sys",
+ "gobject-sys",
+ "libc",
+ "system-deps",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
 name = "gl_generator"
 version = "0.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1590,6 +1817,49 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "19fc433e8437a212d1b6f1e68c7824af3aed907da60afa994e7f542d18d12aa9"
 dependencies = [
  "bytemuck",
+]
+
+[[package]]
+name = "glib"
+version = "0.22.11"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c9c4cbf1972a07741ae5ce9b23a582a90efc69745fc713f8b037b8d962f604da"
+dependencies = [
+ "bitflags 2.13.1",
+ "futures-channel",
+ "futures-core",
+ "futures-executor",
+ "futures-task",
+ "futures-util",
+ "gio-sys",
+ "glib-macros",
+ "glib-sys",
+ "gobject-sys",
+ "libc",
+ "memchr",
+ "smallvec",
+]
+
+[[package]]
+name = "glib-macros"
+version = "0.22.11"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d4014e54e2049108c93cf278b64e89f490849402e09b455a25dfa2098cc35093"
+dependencies = [
+ "heck",
+ "proc-macro2",
+ "quote",
+ "syn 3.0.3",
+]
+
+[[package]]
+name = "glib-sys"
+version = "0.22.11"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8b01e8b94529c2698b98f765b887f1e001b76195c1e25d1139aa9336019e745d"
+dependencies = [
+ "libc",
+ "system-deps",
 ]
 
 [[package]]
@@ -1671,6 +1941,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "gobject-sys"
+version = "0.22.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "07595c9ba696bd9819cb6a8df39f08078f3dd679508fe052dd558492c2053834"
+dependencies = [
+ "glib-sys",
+ "libc",
+ "system-deps",
+]
+
+[[package]]
 name = "gpu-alloc"
 version = "0.6.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1722,6 +2003,57 @@ dependencies = [
 ]
 
 [[package]]
+name = "gtk"
+version = "0.19.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a86cafafc177054a1d555a0b302044d2b5f82e1c1e23d152a7ba252dc6bfced0"
+dependencies = [
+ "atk",
+ "cairo-rs",
+ "field-offset",
+ "futures-channel",
+ "gdk",
+ "gdk-pixbuf",
+ "gio",
+ "glib",
+ "gtk-sys",
+ "gtk3-macros",
+ "libc",
+ "pango",
+ "pkg-config",
+]
+
+[[package]]
+name = "gtk-sys"
+version = "0.19.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a0e6f055c4a2ce6598b32373595b0c9985f1c7cc448afe4f09fee33fb738b488"
+dependencies = [
+ "atk-sys",
+ "cairo-sys-rs",
+ "gdk-pixbuf-sys",
+ "gdk-sys",
+ "gio-sys",
+ "glib-sys",
+ "gobject-sys",
+ "libc",
+ "pango-sys",
+ "system-deps",
+]
+
+[[package]]
+name = "gtk3-macros"
+version = "0.19.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5fcce21fcb0c4c4fc48bab8d4eee5aacdb361f85d234756430e6e793bd3d95cf"
+dependencies = [
+ "proc-macro-crate",
+ "proc-macro2",
+ "quote",
+ "syn 3.0.3",
+]
+
+[[package]]
 name = "half"
 version = "2.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1762,6 +2094,15 @@ dependencies = [
  "allocator-api2",
  "equivalent",
  "foldhash 0.2.0",
+]
+
+[[package]]
+name = "hashlink"
+version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7382cf6263419f2d8df38c55d7da83da5c18aef87fc7a7fc1fb1e344edfe14c1"
+dependencies = [
+ "hashbrown 0.15.5",
 ]
 
 [[package]]
@@ -2163,6 +2504,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "jsonc-parser"
+version = "0.27.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7ec4ac49f13c7b00f435f8a5bb55d725705e2cf620df35a5859321595102eb7e"
+dependencies = [
+ "serde_json",
+]
+
+[[package]]
 name = "kasuari"
 version = "0.4.13"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2171,6 +2521,16 @@ dependencies = [
  "hashbrown 0.17.1",
  "portable-atomic",
  "thiserror 2.0.19",
+]
+
+[[package]]
+name = "keyboard-types"
+version = "0.8.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0fbe853b403ae61a04233030ae8a79d94975281ed9770a1f9e246732b534b28d"
+dependencies = [
+ "bitflags 2.13.1",
+ "serde",
 ]
 
 [[package]]
@@ -2311,7 +2671,7 @@ dependencies = [
 [[package]]
 name = "luau0-src"
 version = "0.22.0+luau748"
-source = "git+https://github.com/Anime-Vanguards/roblox-engine-emulator?rev=v0.13.0#6fe800d1c026bbd77f2682b9b91ec032914ad159"
+source = "git+https://github.com/Anime-Vanguards/roblox-engine-emulator?rev=v0.17.0#64e10f655a8f51e4e4ae51772a6c09b10f792104"
 dependencies = [
  "cc",
 ]
@@ -2319,10 +2679,10 @@ dependencies = [
 [[package]]
 name = "lune-roblox"
 version = "0.3.4"
-source = "git+https://github.com/Anime-Vanguards/roblox-engine-emulator?rev=5fc51927cd19d4ee8bb1167bce87bec901f1cb1a#5fc51927cd19d4ee8bb1167bce87bec901f1cb1a"
+source = "git+https://github.com/Anime-Vanguards/roblox-engine-emulator?rev=59f414b4b764dc25af7e77a7d8f3d76838b396ca#59f414b4b764dc25af7e77a7d8f3d76838b396ca"
 dependencies = [
  "glam",
- "lune-utils 0.3.4 (git+https://github.com/Anime-Vanguards/roblox-engine-emulator?rev=5fc51927cd19d4ee8bb1167bce87bec901f1cb1a)",
+ "lune-utils 0.3.4 (git+https://github.com/Anime-Vanguards/roblox-engine-emulator?rev=59f414b4b764dc25af7e77a7d8f3d76838b396ca)",
  "mlua",
  "rand 0.9.5",
  "rbx_binary 2.0.1",
@@ -2336,10 +2696,10 @@ dependencies = [
 [[package]]
 name = "lune-roblox"
 version = "0.3.4"
-source = "git+https://github.com/Anime-Vanguards/roblox-engine-emulator?rev=v0.13.0#6fe800d1c026bbd77f2682b9b91ec032914ad159"
+source = "git+https://github.com/Anime-Vanguards/roblox-engine-emulator?rev=v0.17.0#64e10f655a8f51e4e4ae51772a6c09b10f792104"
 dependencies = [
  "glam",
- "lune-utils 0.3.4 (git+https://github.com/Anime-Vanguards/roblox-engine-emulator?rev=v0.13.0)",
+ "lune-utils 0.3.4 (git+https://github.com/Anime-Vanguards/roblox-engine-emulator?rev=v0.17.0)",
  "mlua",
  "rand 0.9.5",
  "rbx_binary 2.0.1",
@@ -2353,7 +2713,7 @@ dependencies = [
 [[package]]
 name = "lune-utils"
 version = "0.3.4"
-source = "git+https://github.com/Anime-Vanguards/roblox-engine-emulator?rev=5fc51927cd19d4ee8bb1167bce87bec901f1cb1a#5fc51927cd19d4ee8bb1167bce87bec901f1cb1a"
+source = "git+https://github.com/Anime-Vanguards/roblox-engine-emulator?rev=59f414b4b764dc25af7e77a7d8f3d76838b396ca#59f414b4b764dc25af7e77a7d8f3d76838b396ca"
 dependencies = [
  "console",
  "dunce",
@@ -2367,7 +2727,7 @@ dependencies = [
 [[package]]
 name = "lune-utils"
 version = "0.3.4"
-source = "git+https://github.com/Anime-Vanguards/roblox-engine-emulator?rev=v0.13.0#6fe800d1c026bbd77f2682b9b91ec032914ad159"
+source = "git+https://github.com/Anime-Vanguards/roblox-engine-emulator?rev=v0.17.0#64e10f655a8f51e4e4ae51772a6c09b10f792104"
 dependencies = [
  "console",
  "dunce",
@@ -2535,7 +2895,7 @@ dependencies = [
 [[package]]
 name = "mlua-sys"
 version = "0.13.0"
-source = "git+https://github.com/Anime-Vanguards/roblox-engine-emulator?rev=v0.13.0#6fe800d1c026bbd77f2682b9b91ec032914ad159"
+source = "git+https://github.com/Anime-Vanguards/roblox-engine-emulator?rev=v0.17.0#64e10f655a8f51e4e4ae51772a6c09b10f792104"
 dependencies = [
  "cc",
  "cfg-if 1.0.4",
@@ -2553,6 +2913,32 @@ dependencies = [
  "num-traits",
  "pxfm",
 ]
+
+[[package]]
+name = "muda"
+version = "0.22.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a775675be5389020a44c56efbdf3bbea8b97f47dfdd325e6c5c5213797a7e0aa"
+dependencies = [
+ "crossbeam-channel",
+ "dpi",
+ "gtk",
+ "keyboard-types",
+ "libc",
+ "objc2 0.6.4",
+ "objc2-app-kit 0.3.2",
+ "objc2-core-foundation",
+ "objc2-foundation 0.3.2",
+ "png 0.18.1",
+ "thiserror 2.0.19",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "multiversion_no_op"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
 
 [[package]]
 name = "naga"
@@ -2616,6 +3002,15 @@ name = "nohash-hasher"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2bf50223579dc7cdcfb3bfcacf7069ff68243f8c363f62ffa99cf000a6b9c451"
+
+[[package]]
+name = "num-complex"
+version = "0.4.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "73f88a1307638156682bada9d7604135552957b7818057dcef22705b4d509495"
+dependencies = [
+ "num-traits",
+]
 
 [[package]]
 name = "num-conv"
@@ -3054,6 +3449,29 @@ dependencies = [
 ]
 
 [[package]]
+name = "pango"
+version = "0.22.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0b2022dbbd82e1c42bd950a6f1df9b98c796e725dce5ec275e03cbf9772e4efa"
+dependencies = [
+ "gio",
+ "glib",
+ "pango-sys",
+]
+
+[[package]]
+name = "pango-sys"
+version = "0.22.11"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dd6be7bdb6cde4c49703315c1818a14382ce500dce57179a8d05f1c5efe4955f"
+dependencies = [
+ "glib-sys",
+ "gobject-sys",
+ "libc",
+ "system-deps",
+]
+
+[[package]]
 name = "pantagruel"
 version = "0.1.0"
 dependencies = [
@@ -3064,11 +3482,13 @@ dependencies = [
  "egui_tiles",
  "env_logger",
  "glam",
+ "image",
  "include_dir",
  "log",
+ "muda",
  "rbx_dom_weak",
  "rfd",
- "roblox-engine-emulator 0.13.0",
+ "roblox-engine-emulator 0.17.0",
  "ror",
  "ror-assets",
  "rur-native",
@@ -3197,9 +3617,9 @@ checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
 
 [[package]]
 name = "pkg-config"
-version = "0.3.33"
+version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "19f132c84eca552bf34cab8ec81f1c1dcc229b811638f9d283dceabe58c5569e"
+checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
 
 [[package]]
 name = "plain"
@@ -3738,8 +4158,8 @@ dependencies = [
 
 [[package]]
 name = "ree-profile-view"
-version = "0.12.0"
-source = "git+https://github.com/Anime-Vanguards/roblox-engine-emulator?rev=5fc51927cd19d4ee8bb1167bce87bec901f1cb1a#5fc51927cd19d4ee8bb1167bce87bec901f1cb1a"
+version = "0.16.0"
+source = "git+https://github.com/Anime-Vanguards/roblox-engine-emulator?rev=59f414b4b764dc25af7e77a7d8f3d76838b396ca#59f414b4b764dc25af7e77a7d8f3d76838b396ca"
 dependencies = [
  "fontdue",
  "png 0.18.1",
@@ -3771,6 +4191,12 @@ dependencies = [
  "memchr",
  "regex-syntax",
 ]
+
+[[package]]
+name = "regex-lite"
+version = "0.1.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cab834c73d247e67f4fae452806d17d3c7501756d98c8808d7c9c7aa7d18f973"
 
 [[package]]
 name = "regex-syntax"
@@ -3873,13 +4299,15 @@ dependencies = [
 
 [[package]]
 name = "roblox-engine-emulator"
-version = "0.12.0"
-source = "git+https://github.com/Anime-Vanguards/roblox-engine-emulator?rev=5fc51927cd19d4ee8bb1167bce87bec901f1cb1a#5fc51927cd19d4ee8bb1167bce87bec901f1cb1a"
+version = "0.16.0"
+source = "git+https://github.com/Anime-Vanguards/roblox-engine-emulator?rev=59f414b4b764dc25af7e77a7d8f3d76838b396ca#59f414b4b764dc25af7e77a7d8f3d76838b396ca"
 dependencies = [
  "base64 0.13.1",
+ "cc",
  "chrono",
  "glam",
- "lune-roblox 0.3.4 (git+https://github.com/Anime-Vanguards/roblox-engine-emulator?rev=5fc51927cd19d4ee8bb1167bce87bec901f1cb1a)",
+ "jsonc-parser",
+ "lune-roblox 0.3.4 (git+https://github.com/Anime-Vanguards/roblox-engine-emulator?rev=59f414b4b764dc25af7e77a7d8f3d76838b396ca)",
  "mlua",
  "mlua-sys",
  "png 0.18.1",
@@ -3889,24 +4317,29 @@ dependencies = [
  "rbx_reflection 6.1.0",
  "rbx_reflection_database 2.0.2+roblox-700",
  "rbx_xml 2.0.1",
- "ror-archive 0.10.0",
- "ror-mesh 0.10.0",
+ "ror-archive 0.13.0",
+ "ror-mesh 0.13.0",
  "rustc-hash 2.1.3",
  "serde",
  "serde_json",
  "sha2",
+ "symphonia",
+ "toml 0.5.11",
+ "yaml-rust2",
  "zstd",
 ]
 
 [[package]]
 name = "roblox-engine-emulator"
-version = "0.13.0"
-source = "git+https://github.com/Anime-Vanguards/roblox-engine-emulator?rev=v0.13.0#6fe800d1c026bbd77f2682b9b91ec032914ad159"
+version = "0.17.0"
+source = "git+https://github.com/Anime-Vanguards/roblox-engine-emulator?rev=v0.17.0#64e10f655a8f51e4e4ae51772a6c09b10f792104"
 dependencies = [
  "base64 0.13.1",
+ "cc",
  "chrono",
  "glam",
- "lune-roblox 0.3.4 (git+https://github.com/Anime-Vanguards/roblox-engine-emulator?rev=v0.13.0)",
+ "jsonc-parser",
+ "lune-roblox 0.3.4 (git+https://github.com/Anime-Vanguards/roblox-engine-emulator?rev=v0.17.0)",
  "mimalloc",
  "mlua",
  "mlua-sys",
@@ -3917,12 +4350,15 @@ dependencies = [
  "rbx_reflection 6.1.0",
  "rbx_reflection_database 2.0.2+roblox-700",
  "rbx_xml 2.0.1",
- "ror-archive 0.10.0",
- "ror-mesh 0.10.0",
+ "ror-archive 0.15.0 (git+https://github.com/Anime-Vanguards/roblox-object-renderer?rev=3aa41b03e54e9300ae48c4bc1e195cd41d4d425f)",
+ "ror-mesh 0.15.0 (git+https://github.com/Anime-Vanguards/roblox-object-renderer?rev=3aa41b03e54e9300ae48c4bc1e195cd41d4d425f)",
  "rustc-hash 2.1.3",
  "serde",
  "serde_json",
  "sha2",
+ "symphonia",
+ "toml 0.5.11",
+ "yaml-rust2",
  "zstd",
 ]
 
@@ -3952,14 +4388,15 @@ dependencies = [
 
 [[package]]
 name = "ror"
-version = "0.11.0"
-source = "git+https://github.com/Anime-Vanguards/roblox-object-renderer?rev=v0.11.0#e19b81d4ad4cc93eea352ddc132bd6b2009f2795"
+version = "0.15.0"
+source = "git+https://github.com/Anime-Vanguards/roblox-object-renderer?rev=v0.15.0#3aa41b03e54e9300ae48c4bc1e195cd41d4d425f"
 dependencies = [
  "anyhow",
  "ash",
  "blake3",
  "bytemuck",
  "clap",
+ "crc32fast",
  "foldhash 0.2.0",
  "glam",
  "libloading",
@@ -3975,10 +4412,10 @@ dependencies = [
  "rbx_reflection 7.0.0",
  "rbx_reflection_database 3.0.1+roblox-741",
  "rbx_xml 3.0.1",
- "ror-archive 0.11.0",
+ "ror-archive 0.15.0 (git+https://github.com/Anime-Vanguards/roblox-object-renderer?rev=v0.15.0)",
  "ror-assets",
  "ror-image",
- "ror-mesh 0.11.0",
+ "ror-mesh 0.15.0 (git+https://github.com/Anime-Vanguards/roblox-object-renderer?rev=v0.15.0)",
  "serde",
  "serde_json",
  "wgpu",
@@ -3988,8 +4425,8 @@ dependencies = [
 
 [[package]]
 name = "ror-archive"
-version = "0.10.0"
-source = "git+https://github.com/Anime-Vanguards/roblox-object-renderer?rev=36dac94d178130c05dd4b5e95aea69009609c9e6#36dac94d178130c05dd4b5e95aea69009609c9e6"
+version = "0.13.0"
+source = "git+https://github.com/Anime-Vanguards/roblox-object-renderer?rev=b3b58776965bfe52704dec7b922b120acaaa7584#b3b58776965bfe52704dec7b922b120acaaa7584"
 dependencies = [
  "blake3",
  "crc32fast",
@@ -4002,8 +4439,22 @@ dependencies = [
 
 [[package]]
 name = "ror-archive"
-version = "0.11.0"
-source = "git+https://github.com/Anime-Vanguards/roblox-object-renderer?rev=v0.11.0#e19b81d4ad4cc93eea352ddc132bd6b2009f2795"
+version = "0.15.0"
+source = "git+https://github.com/Anime-Vanguards/roblox-object-renderer?rev=3aa41b03e54e9300ae48c4bc1e195cd41d4d425f#3aa41b03e54e9300ae48c4bc1e195cd41d4d425f"
+dependencies = [
+ "blake3",
+ "crc32fast",
+ "lz4_flex 0.13.2",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.19",
+ "zstd",
+]
+
+[[package]]
+name = "ror-archive"
+version = "0.15.0"
+source = "git+https://github.com/Anime-Vanguards/roblox-object-renderer?rev=v0.15.0#3aa41b03e54e9300ae48c4bc1e195cd41d4d425f"
 dependencies = [
  "blake3",
  "crc32fast",
@@ -4016,8 +4467,8 @@ dependencies = [
 
 [[package]]
 name = "ror-assets"
-version = "0.11.0"
-source = "git+https://github.com/Anime-Vanguards/roblox-object-renderer?rev=v0.11.0#e19b81d4ad4cc93eea352ddc132bd6b2009f2795"
+version = "0.15.0"
+source = "git+https://github.com/Anime-Vanguards/roblox-object-renderer?rev=v0.15.0#3aa41b03e54e9300ae48c4bc1e195cd41d4d425f"
 dependencies = [
  "blake3",
  "flate2",
@@ -4031,8 +4482,8 @@ dependencies = [
 
 [[package]]
 name = "ror-image"
-version = "0.11.0"
-source = "git+https://github.com/Anime-Vanguards/roblox-object-renderer?rev=v0.11.0#e19b81d4ad4cc93eea352ddc132bd6b2009f2795"
+version = "0.15.0"
+source = "git+https://github.com/Anime-Vanguards/roblox-object-renderer?rev=v0.15.0#3aa41b03e54e9300ae48c4bc1e195cd41d4d425f"
 dependencies = [
  "flate2",
  "image",
@@ -4042,8 +4493,8 @@ dependencies = [
 
 [[package]]
 name = "ror-mesh"
-version = "0.10.0"
-source = "git+https://github.com/Anime-Vanguards/roblox-object-renderer?rev=36dac94d178130c05dd4b5e95aea69009609c9e6#36dac94d178130c05dd4b5e95aea69009609c9e6"
+version = "0.13.0"
+source = "git+https://github.com/Anime-Vanguards/roblox-object-renderer?rev=b3b58776965bfe52704dec7b922b120acaaa7584#b3b58776965bfe52704dec7b922b120acaaa7584"
 dependencies = [
  "draco-core",
  "lz4_flex 0.13.2",
@@ -4053,8 +4504,19 @@ dependencies = [
 
 [[package]]
 name = "ror-mesh"
-version = "0.11.0"
-source = "git+https://github.com/Anime-Vanguards/roblox-object-renderer?rev=v0.11.0#e19b81d4ad4cc93eea352ddc132bd6b2009f2795"
+version = "0.15.0"
+source = "git+https://github.com/Anime-Vanguards/roblox-object-renderer?rev=3aa41b03e54e9300ae48c4bc1e195cd41d4d425f#3aa41b03e54e9300ae48c4bc1e195cd41d4d425f"
+dependencies = [
+ "draco-core",
+ "lz4_flex 0.13.2",
+ "thiserror 2.0.19",
+ "zstd",
+]
+
+[[package]]
+name = "ror-mesh"
+version = "0.15.0"
+source = "git+https://github.com/Anime-Vanguards/roblox-object-renderer?rev=v0.15.0#3aa41b03e54e9300ae48c4bc1e195cd41d4d425f"
 dependencies = [
  "draco-core",
  "lz4_flex 0.13.2",
@@ -4070,8 +4532,8 @@ checksum = "6c20b6793b5c2fa6553b250154b78d6d0db37e72700ae35fad9387a46f487c97"
 
 [[package]]
 name = "rur-native"
-version = "0.12.0"
-source = "git+https://github.com/Anime-Vanguards/roblox-ui-renderer?rev=v0.12.0#7a82ffc11052f2730d90c9cfafbe333bc8d5dcb7"
+version = "0.16.0"
+source = "git+https://github.com/Anime-Vanguards/roblox-ui-renderer?rev=v0.16.0#64b7a20658ed234355700ba0495500667512a421"
 dependencies = [
  "anstream 0.6.21",
  "anstyle",
@@ -4097,9 +4559,9 @@ dependencies = [
  "rbx_dom_weak",
  "ree-profile-view",
  "resvg",
- "roblox-engine-emulator 0.12.0",
+ "roblox-engine-emulator 0.16.0",
  "roblox_install",
- "ror-archive 0.10.0",
+ "ror-archive 0.13.0",
  "rustc-hash 2.1.3",
  "serde",
  "serde_json",
@@ -4299,6 +4761,15 @@ dependencies = [
  "memchr",
  "ryu",
  "serde",
+ "serde_core",
+]
+
+[[package]]
+name = "serde_spanned"
+version = "1.1.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9c187e0a369471c550af028cba56d4f4fa2a489ad28151ae95a4d340a2a8b782"
+dependencies = [
  "serde_core",
 ]
 
@@ -4554,6 +5025,68 @@ dependencies = [
 ]
 
 [[package]]
+name = "symphonia"
+version = "0.6.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a7edef6a96b696d4e0cab5ee9ebb7ca155ed95f30a6b45bbb8b97d2727f02424"
+dependencies = [
+ "lazy_static",
+ "symphonia-core",
+ "symphonia-format-ogg",
+ "symphonia-metadata",
+]
+
+[[package]]
+name = "symphonia-common"
+version = "0.6.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2acc3fcc18ec9b8cdd48614e259c4cf0d27b71d41e5d9b120b42c5adab12d7c4"
+dependencies = [
+ "log",
+ "symphonia-core",
+ "symphonia-metadata",
+]
+
+[[package]]
+name = "symphonia-core"
+version = "0.6.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "01c412864d599d4750d0c3d684d7e093ec05e5309681ef5252cc1096a437f6e0"
+dependencies = [
+ "bitflags 2.13.1",
+ "bytemuck",
+ "lazy_static",
+ "log",
+ "num-complex",
+ "smallvec",
+]
+
+[[package]]
+name = "symphonia-format-ogg"
+version = "0.6.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0b5495e7f7e3c7035328d82b6d6e377eef289bb0c4105bdeb557fc93a833f994"
+dependencies = [
+ "log",
+ "symphonia-common",
+ "symphonia-core",
+ "symphonia-metadata",
+]
+
+[[package]]
+name = "symphonia-metadata"
+version = "0.6.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "83713a97705d77bdef7cdbc0768fd6e5a54e4cd7e48d60a806ae85639e2c87c6"
+dependencies = [
+ "lazy_static",
+ "log",
+ "regex-lite",
+ "smallvec",
+ "symphonia-core",
+]
+
+[[package]]
 name = "syn"
 version = "2.0.119"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4585,6 +5118,25 @@ dependencies = [
  "quote",
  "syn 2.0.119",
 ]
+
+[[package]]
+name = "system-deps"
+version = "9.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "db551ad38aac61d5e0343e0eeeb0163be3115c4e23b6a025959570ee0c03c67d"
+dependencies = [
+ "cfg-expr",
+ "heck",
+ "pkg-config",
+ "toml 1.2.3+spec-1.1.0",
+ "version-compare",
+]
+
+[[package]]
+name = "target-lexicon"
+version = "0.13.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "adb6935a6f5c20170eeceb1a3835a49e12e19d792f6dd344ccc76a985ca5a6ca"
 
 [[package]]
 name = "termcolor"
@@ -4722,10 +5274,34 @@ dependencies = [
 ]
 
 [[package]]
-name = "toml_datetime"
-version = "1.1.1+spec-1.1.0"
+name = "toml"
+version = "0.5.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3165f65f62e28e0115a00b2ebdd37eb6f3b641855f9d636d3cd4103767159ad7"
+checksum = "f4f7f0dd8d50a853a531c426359045b1998f04219d88799810762cd4ad314234"
+dependencies = [
+ "serde",
+]
+
+[[package]]
+name = "toml"
+version = "1.2.3+spec-1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "26b1f26e9485c1fa43ee89fe76e9f3fb9e2e52bb227f8594b4d687496b83d073"
+dependencies = [
+ "indexmap",
+ "serde_core",
+ "serde_spanned",
+ "toml_datetime",
+ "toml_parser",
+ "toml_writer",
+ "winnow",
+]
+
+[[package]]
+name = "toml_datetime"
+version = "1.1.3+spec-1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "173f25c883cd2176a2d8212155638c0a60d484a9d84546d270866f40f56b6e49"
 dependencies = [
  "serde_core",
 ]
@@ -4744,12 +5320,18 @@ dependencies = [
 
 [[package]]
 name = "toml_parser"
-version = "1.1.3+spec-1.1.0"
+version = "1.1.7+spec-1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1d38ac1cf9b95face32296c0a3ede1fdc270627c9d9c02a7274dd6d960dc4d56"
+checksum = "0bb28d6e049a9766c3bd91a8326e6179f5b132dec87906bb97018ef7a2f3431a"
 dependencies = [
  "winnow",
 ]
+
+[[package]]
+name = "toml_writer"
+version = "1.2.0+spec-1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "009dbb7700f11c55ef83aebbe4c0e9cf1f1ac0844bd8d6f00dc38f302026e13a"
 
 [[package]]
 name = "tracing"
@@ -4985,6 +5567,12 @@ name = "utf8parse"
 version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821"
+
+[[package]]
+name = "version-compare"
+version = "0.2.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "03c2856837ef78f57382f06b2b8563a2f512f7185d732608fd9176cb3b8edf0e"
 
 [[package]]
 name = "version_check"
@@ -5880,6 +6468,17 @@ name = "xmlwriter"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ec7a2a501ed189703dba8b08142f057e887dfc4b2cc4db2d343ac6376ba3e0b9"
+
+[[package]]
+name = "yaml-rust2"
+version = "0.10.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4ce2a4ff45552406d02501cea6c18d8a7e50228e7736a872951fe2fe75c91be7"
+dependencies = [
+ "arraydeque",
+ "encoding_rs",
+ "hashlink",
+]
 
 [[package]]
 name = "yoke"

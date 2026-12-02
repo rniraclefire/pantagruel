@@ -1,5 +1,5 @@
 use crate::{
-    browser::Browser, editor::Editor, graphics::Graphics, place::Place, settings::Settings,
+    browser::Browser, editor::Editor, fonts, graphics::Graphics, place::Place, settings::Settings,
     theme::Theme,
 };
 use std::sync::Arc;
@@ -22,6 +22,9 @@ impl App {
         cc: &eframe::CreationContext<'_>,
         gpu: Arc<ror::render::gpu::Gpu>,
     ) -> anyhow::Result<Self> {
+        fonts::install(&cc.egui_ctx);
+        egui_extras::install_image_loaders(&cc.egui_ctx);
+
         let settings = Settings::load(cc.storage);
         let graphics = Graphics::new(gpu, cc, &settings)?;
         let screen = Screen::Browser(Browser::default());
@@ -42,7 +45,11 @@ impl eframe::App for App {
                 if let Some(path) = browser.show(ctx) {
                     match Place::open(&path, Default::default()) {
                         Ok(place) => {
-                            self.screen = Screen::Editor(Editor::new(place, self.graphics.clone()))
+                            self.screen = Screen::Editor(Editor::new(
+                                place,
+                                self.graphics.clone(),
+                                ctx.clone(),
+                            ))
                         }
                         Err(err) => log::error!("failed to open place: {err}"),
                     }

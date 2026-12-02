@@ -5,6 +5,7 @@ pub struct TreeRow {
     pub has_children: bool,
     pub expanded: bool,
     pub selected: bool,
+    pub draggable: bool,
 }
 
 pub struct TreeRowOutput {
@@ -23,7 +24,11 @@ impl TreeRow {
 
         let (rect, response) = ui.allocate_exact_size(
             egui::vec2(ui.available_width(), height),
-            egui::Sense::click(),
+            if self.draggable {
+                egui::Sense::click_and_drag()
+            } else {
+                egui::Sense::click()
+            },
         );
 
         let caret_rect = egui::Rect::from_min_size(
@@ -56,7 +61,6 @@ impl TreeRow {
             }
         }
 
-        // Caret
         let mut toggled = false;
         if self.has_children {
             let caret = ui.interact(caret_rect, response.id.with("caret"), egui::Sense::click());
@@ -78,10 +82,10 @@ impl TreeRow {
             toggled = caret.clicked();
         }
 
-        // Content
+        let padding = ui.spacing().item_spacing.x;
         let content_rect = egui::Rect::from_min_max(
-            egui::pos2(caret_rect.right() + ui.spacing().item_spacing.x, rect.top()),
-            rect.max,
+            egui::pos2(caret_rect.right() + padding, rect.top()),
+            egui::pos2(rect.right() - padding, rect.bottom()),
         );
         let mut child = ui.new_child(
             egui::UiBuilder::new()
