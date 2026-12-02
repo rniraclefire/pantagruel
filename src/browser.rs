@@ -1,14 +1,6 @@
-use std::path::PathBuf;
-
+use crate::widgets::{layout::toolbar, text_field::text_field};
 use log::error;
-
-use crate::{
-    theme::Theme,
-    widgets::{
-        layout::{toolbar, toolbar_separator},
-        text_field::text_field,
-    },
-};
+use std::path::PathBuf;
 
 pub static TEMPLATE: &[u8] = include_bytes!("../assets/template.rbxl");
 

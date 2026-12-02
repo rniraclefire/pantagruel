@@ -21,11 +21,6 @@ eframe = { version = "=0.33.3", default-features = false, features = [
 egui_tiles = "0.14"
 serde = { version = "1.0.219", features = ["derive"] }
 log = "0.4.27"
-ror = { git = "https://github.com/Anime-Vanguards/roblox-object-renderer", rev = "v0.15.0" }
-ror_assets = { git = "https://github.com/Anime-Vanguards/roblox-object-renderer", package = "ror-assets", rev = "v0.15.0" }
-# EXTREMELY IMPORTANT: make sure to also b ump patch.crates-io stuff k thx
-ree = { git = "https://github.com/Anime-Vanguards/roblox-engine-emulator", package = "roblox-engine-emulator", rev = "v0.17.0" }
-rur = { git = "https://github.com/Anime-Vanguards/roblox-ui-renderer", package = "rur-native", rev = "v0.16.0" }
 anyhow = "=1.0.100"
 rbx_dom_weak = "4.2.0"
 glam = "=0.30.10"
@@ -36,9 +31,14 @@ rfd = "0.18.0"
 include_dir = "0.7.4"
 muda = "0.22.0"
 
+ror        = { git = "https://github.com/Anime-Vanguards/roblox-object-renderer", rev = "3aa41b03e54e9300ae48c4bc1e195cd41d4d425f" }
+ror_assets = { git = "https://github.com/Anime-Vanguards/roblox-object-renderer", package = "ror-assets", rev = "3aa41b03e54e9300ae48c4bc1e195cd41d4d425f" }
+ree        = { git = "https://github.com/Anime-Vanguards/roblox-engine-emulator", package = "roblox-engine-emulator", rev = "d3edf117c9e270e9da0edd72135d59b23b92c8eb" }
+rur        = { git = "https://github.com/Anime-Vanguards/roblox-ui-renderer", package = "rur-native", rev = "v0.17.0" }
+
 [patch.crates-io]
-luau0-src = { git = "https://github.com/Anime-Vanguards/roblox-engine-emulator", rev = "v0.17.0" }
-mlua-sys  = { git = "https://github.com/Anime-Vanguards/roblox-engine-emulator", rev = "v0.17.0" }
+luau0-src = { git = "https://github.com/Anime-Vanguards/roblox-engine-emulator", rev = "d3edf117c9e270e9da0edd72135d59b23b92c8eb" }
+mlua-sys  = { git = "https://github.com/Anime-Vanguards/roblox-engine-emulator", rev = "d3edf117c9e270e9da0edd72135d59b23b92c8eb" }
 
 # native:
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]

@@ -311,7 +311,7 @@ impl Place {
             }
         }
 
-        let Some(unmodeled) = &dom.at(id).unmodeled else {
+        let Some(unmodeled) = &dom.at(id).cold().unmodeled else {
             return;
         };
 
