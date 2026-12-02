@@ -1,17 +1,25 @@
-const BANNER: egui::ImageSource<'static> = egui::include_image!("../assets/banner.png");
-const BANNER_SOURCE_TITLE: &str = "From 'Tower of Complexity and Volatility'";
-const BANNER_SOURCE_SUBTITLE: &str = "by Miantoz1980, godmothersfir_e, ConfirmedIlluminatix";
-const BANNER_SOURCE_URL: &str = "https://www.roblox.com/games/18276078701/";
+use pantagruel_ui::cover_image::CoverImage;
 
-pub fn show(ctx: &egui::Context) {
+const BANNER_CAPTION: &str = "'Citadel of Windblown Abyss' by Miantoz1980";
+const BANNER_CAPTION_URL: &str = "https://www.roblox.com/games/98711678607105/";
+
+const BACKGROUND: egui::ImageSource<'static> = egui::include_image!("../assets/background.png");
+const WORDMARK: egui::ImageSource<'static> = egui::include_image!("../assets/wordmark.png");
+
+pub fn ui(ctx: &egui::Context) {
     egui::TopBottomPanel::top("browser_banner")
-        .frame(egui::Frame::new())
+        .frame(egui::Frame::NONE)
+        .frame(egui::Frame::NONE)
         .show(ctx, |ui| {
-            let banner = ui.add(
-                egui::Image::new(BANNER)
-                    .fit_to_exact_size(egui::vec2(ui.available_width(), 180.0))
-                    .show_loading_spinner(true),
-            );
+            let banner = ui.add(CoverImage::new(BACKGROUND, 180.0).align(egui::Align2::CENTER_TOP));
+
+            let wordmark = egui::Image::new(WORDMARK).max_height(72.0);
+            if let Some(size) = wordmark.load_and_calc_size(ui, banner.rect.size()) {
+                ui.put(
+                    egui::Rect::from_center_size(banner.rect.center(), size),
+                    wordmark,
+                );
+            }
 
             let mut overlay_ui = ui.new_child(
                 egui::UiBuilder::default()
@@ -19,22 +27,12 @@ pub fn show(ctx: &egui::Context) {
                     .layout(egui::Layout::bottom_up(egui::Align::Max)),
             );
 
-            overlay_ui.visuals_mut().override_text_color =
-                Some(egui::Color32::from_white_alpha(128));
+            overlay_ui.visuals_mut().hyperlink_color = egui::Color32::from_white_alpha(64);
 
-            let overlay = egui::Frame::new()
+            egui::Frame::new()
                 .inner_margin(ui.spacing().window_margin)
                 .show(&mut overlay_ui, |ui| {
-                    ui.small(BANNER_SOURCE_SUBTITLE);
-                    ui.label(BANNER_SOURCE_TITLE);
+                    ui.hyperlink_to(BANNER_CAPTION, BANNER_CAPTION_URL);
                 });
-
-            let response = overlay.response.interact(egui::Sense::click());
-            if response.hovered() {
-                ctx.set_cursor_icon(egui::CursorIcon::PointingHand);
-            }
-            if response.clicked() {
-                ctx.open_url(egui::OpenUrl::new_tab(BANNER_SOURCE_URL));
-            }
         });
 }

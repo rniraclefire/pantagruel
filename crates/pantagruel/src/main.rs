@@ -2,7 +2,7 @@ use pantagruel::App;
 
 fn main() -> anyhow::Result<()> {
     eframe::run_native(
-        "Pantagruel",
+        "Prometheus",
         eframe::NativeOptions {
             ..Default::default()
         },

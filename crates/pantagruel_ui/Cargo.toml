@@ -7,3 +7,5 @@ license.workspace = true
 authors.workspace = true
 
 [dependencies]
+egui.workspace = true
+egui-phosphor.workspace = true
