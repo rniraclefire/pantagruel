@@ -1,0 +1,17 @@
+[package]
+name = "pantagruel"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow.workspace = true
+egui.workspace = true
+egui_extras.workspace = true
+eframe.workspace = true
+pantagruel_browser.workspace = true
+pantagruel_editor.workspace = true
+pantagruel_ui.workspace = true
+wgpu.workspace = true
+
+[lints]
+workspace = true
