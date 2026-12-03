@@ -19,6 +19,7 @@
 - `impl Widget` for small leaf widgets like buttons
 - `pub fn show(&mut Ui, FnOnce(&mut Ui))` for container widgets like toolbars
 - `pub fn show(&mut Ui)` for widgets that own non-trivial state like the output
+- Do not ever ever use magic numbers especially for spacing. Let the theme do the work.
 
 ### Misc
 

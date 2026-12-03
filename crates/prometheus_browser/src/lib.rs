@@ -1,21 +1,24 @@
-use crate::sort::Sort;
+use crate::{
+    recents::{RecentPlace, Recents, RecentsView},
+    sort::Sort,
+};
 use log::error;
 use prometheus_ui::{button::Button, icons, text_field::TextField, theme::Theme, toolbar::Toolbar};
 use std::path::PathBuf;
 
 pub mod banner;
+pub mod recents;
 pub mod sort;
 
 const TEMPLATE: &[u8] = include_bytes!("../assets/template.rbxl");
 
 #[derive(Default)]
 pub struct Browser {
-    sort: Sort,
-    search: String,
+    recents: RecentsView,
 }
 
 impl Browser {
-    pub fn ui(&mut self, ctx: &egui::Context) -> Option<PathBuf> {
+    pub fn show(&mut self, ctx: &egui::Context, recents: &mut Recents) -> Option<PathBuf> {
         let mut open = None;
         let theme = Theme::of_ctx(ctx);
 
@@ -51,20 +54,10 @@ impl Browser {
                             .pick_file();
                     }
 
-                    ui.add(TextField::new(&mut self.search).hint("Search places"));
-
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        self.sort.show(ui, "Sort");
-                    });
+                    ui.add(self.recents.search());
                 });
             });
 
-        egui::CentralPanel::default()
-            .frame(theme.frame())
-            .show(ctx, |_| {
-                // WIP
-            });
-
-        open
+        self.recents.show(&ctx, recents).or(open)
     }
 }

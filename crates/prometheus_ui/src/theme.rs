@@ -42,6 +42,44 @@ impl Palette {
         Color32::from_rgb(shift(r), shift(g), shift(b))
     }
 
+    pub fn surface(&self) -> Color32 {
+        self.raise(8)
+    }
+
+    pub fn sunken(&self) -> Color32 {
+        self.raise(-11)
+    }
+
+    pub fn control(&self) -> Color32 {
+        self.raise(25)
+    }
+
+    pub fn control_hovered(&self) -> Color32 {
+        self.raise(35)
+    }
+
+    pub fn control_active(&self) -> Color32 {
+        self.raise(45)
+    }
+
+    pub fn control_fill(&self, response: &egui::Response) -> Color32 {
+        if response.is_pointer_button_down_on() || response.has_focus() {
+            self.control_active()
+        } else if response.hovered() {
+            self.control_hovered()
+        } else {
+            self.control()
+        }
+    }
+
+    pub fn weak_text(&self) -> Color32 {
+        lerp(self.text, self.background, 0.45)
+    }
+
+    pub fn selection(&self) -> Color32 {
+        lerp(self.accent, self.background, 0.65)
+    }
+
     pub fn on_accent(&self) -> Color32 {
         if perceived_lightness(self.accent) > 0.5 {
             lerp(self.accent, Color32::BLACK, 0.85)
@@ -110,7 +148,7 @@ impl Theme {
 
     pub fn install(&self, ctx: &egui::Context) {
         let c = &self.colors;
-        let radius = CornerRadius::same(self.radius);
+        let radius = self.corner_radius();
 
         ctx.style_mut(|style| {
             style.animation_time = 0.0;
@@ -142,10 +180,10 @@ impl Theme {
             let v = &mut style.visuals;
 
             v.panel_fill = c.background;
-            v.window_fill = c.raise(8);
-            v.faint_bg_color = c.raise(8);
-            v.extreme_bg_color = c.raise(-11);
-            v.text_edit_bg_color = Some(c.raise(-11));
+            v.window_fill = c.surface();
+            v.faint_bg_color = c.surface();
+            v.extreme_bg_color = c.sunken();
+            v.text_edit_bg_color = Some(c.sunken());
 
             v.window_corner_radius = radius;
             v.menu_corner_radius = radius;
@@ -153,12 +191,12 @@ impl Theme {
             v.window_shadow = egui::Shadow::NONE;
             v.popup_shadow = egui::Shadow::NONE;
 
-            v.weak_text_color = Some(lerp(c.text, c.background, 0.45));
+            v.weak_text_color = Some(c.weak_text());
             v.hyperlink_color = c.accent;
             v.warn_fg_color = c.warning;
             v.error_fg_color = c.danger;
 
-            v.selection.bg_fill = lerp(c.accent, c.background, 0.65);
+            v.selection.bg_fill = c.selection();
             v.selection.stroke = Stroke::new(0.0, c.text);
 
             v.button_frame = true;
@@ -166,10 +204,10 @@ impl Theme {
             v.widgets.noninteractive.fg_stroke.color = c.text;
 
             for (w, fill) in [
-                (&mut v.widgets.inactive, c.raise(25)),
-                (&mut v.widgets.hovered, c.raise(35)),
-                (&mut v.widgets.active, c.raise(45)),
-                (&mut v.widgets.open, c.raise(45)),
+                (&mut v.widgets.inactive, c.control()),
+                (&mut v.widgets.hovered, c.control_hovered()),
+                (&mut v.widgets.active, c.control_active()),
+                (&mut v.widgets.open, c.control_active()),
             ] {
                 w.bg_fill = fill;
                 w.weak_bg_fill = fill;
@@ -181,6 +219,10 @@ impl Theme {
         });
 
         ctx.data_mut(|data| data.insert_temp(egui::Id::NULL, self.clone()));
+    }
+
+    pub fn corner_radius(&self) -> CornerRadius {
+        CornerRadius::same(self.radius)
     }
 
     pub fn divider_stroke(&self) -> Stroke {

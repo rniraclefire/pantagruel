@@ -7,7 +7,11 @@ license.workspace = true
 authors.workspace = true
 
 [dependencies]
+eframe.workspace = true
 egui.workspace = true
+egui_extras.workspace = true
+log.workspace = true
 prometheus_ui.workspace = true
 rfd.workspace = true
-log.workspace = true
+serde.workspace = true
+timeago.workspace = true

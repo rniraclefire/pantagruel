@@ -1,9 +1,11 @@
 use crate::{icons, theme::Theme};
 
+#[derive(Default)]
 pub struct Button<'a> {
     atoms: egui::Atoms<'a>,
     square: bool,
     selected: bool,
+    ghost: bool,
 }
 
 impl<'a> Button<'a> {
@@ -11,8 +13,7 @@ impl<'a> Button<'a> {
         let text: egui::WidgetText = text.into();
         Self {
             atoms: egui::Atoms::new(text),
-            square: false,
-            selected: false,
+            ..Default::default()
         }
     }
 
@@ -20,7 +21,7 @@ impl<'a> Button<'a> {
         Self {
             atoms: egui::Atoms::new(icons::regular(icon)),
             square: true,
-            selected: false,
+            ..Default::default()
         }
     }
 
@@ -28,9 +29,13 @@ impl<'a> Button<'a> {
         let text: egui::WidgetText = text.into();
         Self {
             atoms: egui::Atoms::new((icons::regular(icon), text)),
-            square: false,
-            selected: false,
+            ..Default::default()
         }
+    }
+
+    pub fn ghost(mut self) -> Self {
+        self.ghost = true;
+        self
     }
 
     pub fn selected(mut self, selected: bool) -> Self {
@@ -51,7 +56,8 @@ impl egui::Widget for Button<'_> {
         ui.add(
             egui::Button::new(self.atoms)
                 .min_size(min_size)
-                .selected(self.selected),
+                .selected(self.selected)
+                .frame_when_inactive(!self.ghost),
         )
     }
 }
