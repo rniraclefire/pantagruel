@@ -6,7 +6,7 @@
 >
 > Atelier is work in progress!
 
-Atelier is a high-fidelity local-first editor for Roblox places.
+Atelier is a high-fidelity local-first editor for Roblox developers.
 
 - **Atelier is accurate.** Atelier look and behave just like Roblox,
   thanks to Anime Vanguards' [ror](https://github.com/Anime-Vanguards/roblox-object-renderer),
@@ -17,8 +17,8 @@ Atelier is a high-fidelity local-first editor for Roblox places.
   does what you expect, while boasting a streamlined user interface with
   an improved script editor alongside building tools.
 
-- **Atelier is yours.** Bring the plugins you already use and theme Atelier
-  however you want.
+- **Atelier is yours.** Atelier also runs the plugins you already use, while
+  being significantly more customizable.
 
 ### Non-Goals
 

@@ -1,12 +1,12 @@
 use atelier_browser::{Browser, recents::Recents};
-use atelier_editor::Editor;
+use atelier_editor::{Editor, view::EditorView};
 use atelier_place::Place;
 use atelier_ui::theme::Theme;
 use log::warn;
 
 pub enum Screen {
     Browser(Browser),
-    Editor(Editor),
+    Editor(EditorView),
 }
 
 pub struct App {
@@ -49,7 +49,7 @@ impl eframe::App for App {
                         .map(|s| s.to_string_lossy().into_owned())
                         .unwrap_or_default();
 
-                    self.screen = Screen::Editor(Editor::new(place));
+                    self.screen = Screen::Editor(EditorView::new(Editor::new(place)));
                     self.recents.opened(path, name);
                 }
             },

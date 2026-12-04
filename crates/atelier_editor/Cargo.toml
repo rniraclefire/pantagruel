@@ -7,10 +7,12 @@ license.workspace = true
 authors.workspace = true
 
 [dependencies]
+anyhow.workspace = true
 atelier_place.workspace = true
 atelier_menu.workspace = true
 atelier_ui.workspace = true
 egui.workspace = true
 egui_extras.workspace = true
+egui_ltreeview.workspace = true
 egui_tiles.workspace = true
 ree.workspace = true

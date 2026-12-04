@@ -39,7 +39,7 @@ impl RecentsView {
         for place in places {
             let response = place.show(ui, &self.time, widths);
 
-            if response.double_clicked() {
+            if response.clicked() {
                 action = Some((Action::Open, place.path.clone()));
             }
 

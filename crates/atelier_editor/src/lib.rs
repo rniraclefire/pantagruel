@@ -1,48 +1,29 @@
-use crate::{
-    panels::{PanelBehavior, PanelTree, Panels, default_tree},
-    session::Session,
-};
+use crate::commands::Command;
 use atelier_place::Place;
-use atelier_ui::theme::Theme;
 
+pub mod commands;
 pub mod history;
 pub mod panels;
-pub mod session;
+pub mod view;
 
 pub struct Editor {
-    pub session: Session,
-    pub panels: Panels,
-    pub panel_tree: PanelTree,
+    pub place: Place,
+    pub commands: Vec<Command>,
+    pub selection: Vec<ree::InstanceId>,
 }
 
 impl Editor {
     pub fn new(place: Place) -> Self {
-        let session = Session { place };
         Self {
-            session,
-            panels: Panels::default(),
-            panel_tree: default_tree(),
+            place,
+            commands: vec![],
+            selection: vec![],
         }
     }
 
-    pub fn show(&mut self, ctx: &egui::Context) {
-        let theme = Theme::of_ctx(ctx);
-
-        egui::CentralPanel::default()
-            .frame(
-                theme
-                    .frame()
-                    .inner_margin(egui::Margin::ZERO)
-                    .outer_margin(egui::Margin::symmetric(0, theme.divider_margin())),
-            )
-            .show(ctx, |ui| {
-                self.panel_tree.ui(
-                    &mut PanelBehavior {
-                        panels: &mut self.panels,
-                        theme: Theme::of(ui),
-                    },
-                    ui,
-                )
-            });
+    pub fn flush_commands(&mut self) {
+        for command in std::mem::take(&mut self.commands) {
+            let _ = command.run(self);
+        }
     }
 }

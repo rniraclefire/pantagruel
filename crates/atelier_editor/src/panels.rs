@@ -1,7 +1,8 @@
 use atelier_ui::theme::Theme;
 
-use crate::panels::{
-    explorer::Explorer, output::Output, properties::Properties, viewport::Viewport,
+use crate::{
+    Editor,
+    panels::{explorer::Explorer, output::Output, properties::Properties, viewport::Viewport},
 };
 
 pub mod explorer;
@@ -27,17 +28,66 @@ pub struct Panels {
 }
 
 pub struct PanelBehavior<'a> {
+    pub editor: &'a mut Editor,
     pub panels: &'a mut Panels,
     pub theme: Theme,
+}
+
+pub fn flatten_tabs(tiles: &mut egui_tiles::Tiles<Pane>) {
+    let ids: Vec<_> = tiles.tile_ids().collect();
+
+    for id in ids {
+        let Some(egui_tiles::Tile::Container(egui_tiles::Container::Tabs(tabs))) = tiles.get(id)
+        else {
+            continue;
+        };
+
+        let mut children = Vec::with_capacity(tabs.children.len());
+        let mut nested = Vec::new();
+
+        for &child in &tabs.children {
+            match tiles.get(child) {
+                Some(egui_tiles::Tile::Container(egui_tiles::Container::Tabs(inner))) => {
+                    children.extend(inner.children.iter().copied());
+                    nested.push(child);
+                }
+                _ => children.push(child),
+            }
+        }
+
+        if nested.is_empty() {
+            continue;
+        }
+
+        for child in nested {
+            tiles.remove(child);
+        }
+
+        if let Some(egui_tiles::Tile::Container(egui_tiles::Container::Tabs(tabs))) =
+            tiles.get_mut(id)
+        {
+            if tabs
+                .active
+                .is_some_and(|active| !children.contains(&active))
+            {
+                tabs.active = children.first().copied();
+            }
+            tabs.children = children;
+        }
+    }
 }
 
 impl<'a> egui_tiles::Behavior<Pane> for PanelBehavior<'a> {
     fn pane_ui(
         &mut self,
         ui: &mut egui::Ui,
-        tile_id: egui_tiles::TileId,
+        _: egui_tiles::TileId,
         pane: &mut Pane,
     ) -> egui_tiles::UiResponse {
+        match pane {
+            Pane::Explorer => self.panels.explorer.show(ui, self.editor),
+            _ => {}
+        };
         egui_tiles::UiResponse::None
     }
 

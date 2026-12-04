@@ -215,11 +215,13 @@ dependencies = [
 name = "atelier_editor"
 version = "0.1.0"
 dependencies = [
+ "anyhow",
  "atelier_menu",
  "atelier_place",
  "atelier_ui",
  "egui",
  "egui_extras",
+ "egui_ltreeview",
  "egui_tiles",
  "roblox-engine-emulator",
 ]
@@ -999,6 +1001,15 @@ dependencies = [
  "log",
  "mime_guess2",
  "profiling",
+]
+
+[[package]]
+name = "egui_ltreeview"
+version = "0.6.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3866bdabd204d3839ea4f69252207153864adc4f4f49faecdc579b8d9e362ac9"
+dependencies = [
+ "egui",
 ]
 
 [[package]]
