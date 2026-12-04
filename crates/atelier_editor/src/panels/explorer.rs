@@ -5,6 +5,11 @@ use atelier_ui::{text_field::TextField, theme::Theme, toolbar::Toolbar};
 mod query;
 mod search;
 
+const DESELECT_ALL: egui::KeyboardShortcut =
+    egui::KeyboardShortcut::new(egui::Modifiers::NONE, egui::Key::Escape);
+const SELECT_ALL: egui::KeyboardShortcut =
+    egui::KeyboardShortcut::new(egui::Modifiers::COMMAND, egui::Key::A);
+
 #[derive(Default)]
 pub struct Explorer {
     search: String,
@@ -162,13 +167,15 @@ impl Explorer {
             }
         }
 
-        if let Some(filter) = filter {
-            let select_all = egui::KeyboardShortcut::new(egui::Modifiers::COMMAND, egui::Key::A);
-            if response.has_focus() && ui.input_mut(|input| input.consume_shortcut(&select_all)) {
-                editor
-                    .commands
-                    .push(Command::SetSelection(filter.matches.clone()));
-            }
+        if ui.input_mut(|input| input.consume_shortcut(&DESELECT_ALL)) {
+            editor.commands.push(Command::SetSelection(vec![]));
+        } else if let Some(filter) = filter
+            && response.has_focus()
+            && ui.input_mut(|input| input.consume_shortcut(&SELECT_ALL))
+        {
+            editor
+                .commands
+                .push(Command::SetSelection(filter.matches.clone()));
         }
     }
 }

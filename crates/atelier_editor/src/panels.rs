@@ -86,6 +86,7 @@ impl<'a> egui_tiles::Behavior<Pane> for PanelBehavior<'a> {
     ) -> egui_tiles::UiResponse {
         match pane {
             Pane::Explorer => self.panels.explorer.show(ui, self.editor),
+            Pane::Properties => self.panels.properties.show(ui, self.editor),
             _ => {}
         };
         egui_tiles::UiResponse::None

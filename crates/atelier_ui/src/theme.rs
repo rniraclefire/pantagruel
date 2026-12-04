@@ -130,6 +130,7 @@ pub struct Theme {
     pub control_height: f32,
     pub row_height: f32,
     pub spacing: f32,
+    pub table_split: f32,
 
     pub divider_width: f32,
     pub radius: u8,
@@ -142,6 +143,7 @@ impl Default for Theme {
             control_height: 24.0,
             row_height: 26.0,
             spacing: 6.0,
+            table_split: 1.0 / 3.0,
             divider_width: 1.0,
             radius: 4,
         }
