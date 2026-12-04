@@ -6,3 +6,4 @@ pub mod icons;
 pub mod text_field;
 pub mod theme;
 pub mod toolbar;
+pub mod value_field;
