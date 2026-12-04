@@ -1,8 +1,8 @@
-use prometheus::App;
+use atelier::App;
 
 fn main() -> anyhow::Result<()> {
     eframe::run_native(
-        "Prometheus",
+        "Atelier",
         eframe::NativeOptions {
             ..Default::default()
         },

@@ -28,12 +28,12 @@ serde = { version = "1.0.219", features = ["derive"] }
 serde_json = "=1.0.145"
 timeago = "=0.6.1"
 
-# Prometheus
-prometheus_browser = { path = "crates/prometheus_browser" }
-prometheus_editor = { path = "crates/prometheus_editor" }
-prometheus_place = { path = "crates/prometheus_place" }
-prometheus_viewport = { path = "crates/prometheus_viewport" }
-prometheus_ui = { path = "crates/prometheus_ui" }
+# Atelier
+atelier_browser = { path = "crates/atelier_browser" }
+atelier_editor = { path = "crates/atelier_editor" }
+atelier_place = { path = "crates/atelier_place" }
+atelier_viewport = { path = "crates/atelier_viewport" }
+atelier_ui = { path = "crates/atelier_ui" }
 
 # Egui
 egui = "=0.33.3"

@@ -1,5 +1,5 @@
 [package]
-name = "prometheus"
+name = "atelier"
 version = "0.1.0"
 edition = "2024"
 
@@ -8,9 +8,9 @@ anyhow.workspace = true
 egui.workspace = true
 egui_extras.workspace = true
 eframe.workspace = true
-prometheus_browser.workspace = true
-prometheus_editor.workspace = true
-prometheus_ui.workspace = true
+atelier_browser.workspace = true
+atelier_editor.workspace = true
+atelier_ui.workspace = true
 wgpu.workspace = true
 
 [lints]

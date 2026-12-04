@@ -1,6 +1,6 @@
 use crate::recents::{Recents, view::RecentsView};
+use atelier_ui::{button::Button, icons, theme::Theme, toolbar::Toolbar};
 use log::error;
-use prometheus_ui::{button::Button, icons, theme::Theme, toolbar::Toolbar};
 use std::path::PathBuf;
 
 pub mod banner;

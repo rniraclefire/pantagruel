@@ -1,5 +1,5 @@
-use prometheus_browser::{Browser, recents::Recents};
-use prometheus_ui::theme::Theme;
+use atelier_browser::{Browser, recents::Recents};
+use atelier_ui::theme::Theme;
 
 pub enum Screen {
     Browser(Browser),
@@ -14,7 +14,7 @@ pub struct App {
 impl App {
     pub fn new(cc: &eframe::CreationContext) -> Self {
         egui_extras::install_image_loaders(&cc.egui_ctx);
-        prometheus_ui::fonts::install(&cc.egui_ctx);
+        atelier_ui::fonts::install(&cc.egui_ctx);
         Theme::default().install(&cc.egui_ctx);
 
         let mut recents = Recents::load(cc.storage);

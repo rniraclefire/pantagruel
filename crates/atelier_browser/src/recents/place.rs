@@ -1,6 +1,6 @@
-use prometheus_ui::button::Button;
-use prometheus_ui::icons;
-use prometheus_ui::theme::Theme;
+use atelier_ui::button::Button;
+use atelier_ui::icons;
+use atelier_ui::theme::Theme;
 use std::path::PathBuf;
 use std::time::SystemTime;
 

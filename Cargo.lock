@@ -124,6 +124,54 @@ dependencies = [
 ]
 
 [[package]]
+name = "atelier"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "atelier_browser",
+ "atelier_editor",
+ "atelier_ui",
+ "eframe",
+ "egui",
+ "egui_extras",
+ "wgpu",
+]
+
+[[package]]
+name = "atelier_browser"
+version = "0.1.0"
+dependencies = [
+ "atelier_ui",
+ "eframe",
+ "egui",
+ "egui_extras",
+ "log",
+ "rfd",
+ "serde",
+ "timeago",
+]
+
+[[package]]
+name = "atelier_editor"
+version = "0.1.0"
+
+[[package]]
+name = "atelier_place"
+version = "0.1.0"
+
+[[package]]
+name = "atelier_ui"
+version = "0.1.0"
+dependencies = [
+ "egui",
+ "egui-phosphor",
+]
+
+[[package]]
+name = "atelier_viewport"
+version = "0.1.0"
+
+[[package]]
 name = "atomic-waker"
 version = "1.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1976,54 +2024,6 @@ name = "profiling"
 version = "1.0.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3d595e54a326bc53c1c197b32d295e14b169e3cfeaa8dc82b529f947fba6bcf5"
-
-[[package]]
-name = "prometheus"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "eframe",
- "egui",
- "egui_extras",
- "prometheus_browser",
- "prometheus_editor",
- "prometheus_ui",
- "wgpu",
-]
-
-[[package]]
-name = "prometheus_browser"
-version = "0.1.0"
-dependencies = [
- "eframe",
- "egui",
- "egui_extras",
- "log",
- "prometheus_ui",
- "rfd",
- "serde",
- "timeago",
-]
-
-[[package]]
-name = "prometheus_editor"
-version = "0.1.0"
-
-[[package]]
-name = "prometheus_place"
-version = "0.1.0"
-
-[[package]]
-name = "prometheus_ui"
-version = "0.1.0"
-dependencies = [
- "egui",
- "egui-phosphor",
-]
-
-[[package]]
-name = "prometheus_viewport"
-version = "0.1.0"
 
 [[package]]
 name = "pxfm"

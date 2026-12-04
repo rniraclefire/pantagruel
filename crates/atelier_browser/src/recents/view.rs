@@ -2,7 +2,7 @@ use crate::{
     recents::{Recents, place::RecentPlace},
     sort::Sort,
 };
-use prometheus_ui::{button::Button, text_field::TextField, theme::Theme};
+use atelier_ui::{button::Button, text_field::TextField, theme::Theme};
 use std::path::PathBuf;
 
 enum Action {
