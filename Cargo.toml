@@ -31,6 +31,7 @@ walkdir = "2.5.1"
 # Atelier
 atelier_browser = { path = "crates/atelier_browser" }
 atelier_editor = { path = "crates/atelier_editor" }
+atelier_menu = { path = "crates/atelier_menu" }
 atelier_place = { path = "crates/atelier_place" }
 atelier_viewport = { path = "crates/atelier_viewport" }
 atelier_ui = { path = "crates/atelier_ui" }

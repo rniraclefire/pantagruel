@@ -7,3 +7,7 @@ license.workspace = true
 authors.workspace = true
 
 [dependencies]
+anyhow.workspace = true
+ree.workspace = true
+rbx_binary.workspace = true
+rbx_dom_weak.workspace = true
