@@ -12,4 +12,5 @@ atelier_menu.workspace = true
 atelier_ui.workspace = true
 egui.workspace = true
 egui_extras.workspace = true
+egui_tiles.workspace = true
 ree.workspace = true
