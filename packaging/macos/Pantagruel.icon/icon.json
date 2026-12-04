@@ -1,0 +1,42 @@
+{
+  "fill" : {
+    "solid" : "srgb:0.00000,0.00000,0.43922,1.00000"
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "blend-mode" : "normal",
+          "fill" : {
+            "solid" : "srgb:0.00000,0.93725,0.61961,1.00000"
+          },
+          "glass" : true,
+          "hidden" : false,
+          "image-name" : "Vector (Stroke) (2).svg",
+          "name" : "Vector (Stroke) (2)",
+          "position" : {
+            "scale" : 50,
+            "translation-in-points" : [
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.5
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
+    "squares" : "shared"
+  }
+}
