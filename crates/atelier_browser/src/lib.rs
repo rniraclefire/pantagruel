@@ -51,9 +51,22 @@ impl Browser {
                             .pick_file();
                     }
 
+                    if ui
+                        .add(Button::icon_text(icons::MAGNIFYING_GLASS, "Scan"))
+                        .clicked()
+                        && let Some(folder) = rfd::FileDialog::new().pick_folder()
+                    {
+                        recents.scan(&folder);
+                    }
+
                     ui.add(self.recents.search());
 
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        ui.add(Button::icon(icons::DOTS_THREE)).context_menu(|ui| {
+                            // TODO: remove all places
+                            // TODO: prune missing places
+                        });
+
                         self.recents.sort.show(ui);
                     });
                 });

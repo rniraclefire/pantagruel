@@ -1,8 +1,5 @@
-use atelier_ui::button::Button;
-use atelier_ui::icons;
-use atelier_ui::theme::Theme;
-use std::path::PathBuf;
-use std::time::SystemTime;
+use atelier_ui::{button::Button, theme::Theme};
+use std::{path::PathBuf, time::SystemTime};
 
 #[derive(Clone, serde::Serialize, serde::Deserialize, PartialEq)]
 pub struct RecentPlace {

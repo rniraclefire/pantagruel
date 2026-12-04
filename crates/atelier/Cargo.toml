@@ -5,12 +5,14 @@ edition = "2024"
 
 [dependencies]
 anyhow.workspace = true
-egui.workspace = true
-egui_extras.workspace = true
-eframe.workspace = true
 atelier_browser.workspace = true
 atelier_editor.workspace = true
 atelier_ui.workspace = true
+eframe.workspace = true
+egui_extras.workspace = true
+egui.workspace = true
+log.workspace = true
+ror.workspace = true
 wgpu.workspace = true
 
 [lints]

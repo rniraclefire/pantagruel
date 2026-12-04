@@ -7,11 +7,12 @@ license.workspace = true
 authors.workspace = true
 
 [dependencies]
-eframe.workspace = true
-egui.workspace = true
-egui_extras.workspace = true
-log.workspace = true
 atelier_ui.workspace = true
+eframe.workspace = true
+egui_extras.workspace = true
+egui.workspace = true
+log.workspace = true
 rfd.workspace = true
 serde.workspace = true
 timeago.workspace = true
+walkdir.workspace = true

@@ -12,6 +12,9 @@ pub struct App {
 }
 
 impl App {
+    pub const NAME: &'static str = "Atelier";
+    pub const ID: &'static str = "org.teamfireworks.Atelier";
+
     pub fn new(cc: &eframe::CreationContext) -> Self {
         egui_extras::install_image_loaders(&cc.egui_ctx);
         atelier_ui::fonts::install(&cc.egui_ctx);

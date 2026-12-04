@@ -1,5 +1,8 @@
 use crate::recents::place::RecentPlace;
-use std::{path::PathBuf, time::SystemTime};
+use std::{
+    path::{Path, PathBuf},
+    time::SystemTime,
+};
 
 pub mod place;
 pub mod view;
@@ -54,7 +57,55 @@ impl Recents {
         };
 
         self.places.insert(0, place);
+        self.trim();
 
+        let mut unpinned = 0;
+        self.places.retain(|place| {
+            if place.pinned {
+                return true;
+            }
+            unpinned += 1;
+            unpinned <= Self::LIMIT
+        });
+    }
+
+    pub fn scan(&mut self, root: &Path) {
+        for entry in walkdir::WalkDir::new(root)
+            .into_iter()
+            .filter_map(Result::ok)
+        {
+            let path = entry.path();
+            let is_place = matches!(
+                path.extension().and_then(|ext| ext.to_str()),
+                Some("rbxl" | "rbxlx")
+            );
+
+            if !is_place || self.places.iter().any(|place| place.path == path) {
+                continue;
+            }
+
+            let Ok(metadata) = entry.metadata() else {
+                continue;
+            };
+
+            self.places.push(RecentPlace {
+                path: path.to_path_buf(),
+                name: path
+                    .file_stem()
+                    .map(|stem| stem.to_string_lossy().into_owned())
+                    .unwrap_or_default(),
+                modified: metadata.modified().unwrap_or(SystemTime::UNIX_EPOCH),
+                pinned: false,
+                thumbnail: None,
+                size: Some(metadata.len()),
+            });
+        }
+
+        self.places.sort_by(|a, b| b.modified.cmp(&a.modified));
+        self.trim();
+    }
+
+    fn trim(&mut self) {
         let mut unpinned = 0;
         self.places.retain(|place| {
             if place.pinned {
