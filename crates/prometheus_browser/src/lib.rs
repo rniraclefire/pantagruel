@@ -1,9 +1,6 @@
-use crate::{
-    recents::{RecentPlace, Recents, RecentsView},
-    sort::Sort,
-};
+use crate::recents::{Recents, view::RecentsView};
 use log::error;
-use prometheus_ui::{button::Button, icons, text_field::TextField, theme::Theme, toolbar::Toolbar};
+use prometheus_ui::{button::Button, icons, theme::Theme, toolbar::Toolbar};
 use std::path::PathBuf;
 
 pub mod banner;
@@ -55,6 +52,10 @@ impl Browser {
                     }
 
                     ui.add(self.recents.search());
+
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        self.recents.sort.show(ui);
+                    });
                 });
             });
 

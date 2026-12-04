@@ -187,7 +187,7 @@ impl Theme {
 
             v.window_corner_radius = radius;
             v.menu_corner_radius = radius;
-            v.window_stroke = Stroke::NONE;
+            v.window_stroke = self.divider_stroke();
             v.window_shadow = egui::Shadow::NONE;
             v.popup_shadow = egui::Shadow::NONE;
 
