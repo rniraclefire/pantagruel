@@ -2,17 +2,36 @@
 
 ![Thumbnail](./.github/assets/thumb.png)
 
-An alternative editor for Roblox developers.
-
-Atelier is the official successor to
-[Gargantuan (C++, discontinued)](https://github.com/rniraclefire/gargantuan).
-In Interstellar, Atelier orbits Gargantua(n).
-
 > [!WARNING]
 >
-> Work in progress!!!
+> Atelier is work in progress!
 
-## Acknowledgements
+Atelier is a local-first editor for Roblox places. Open, edit and playtest
+places on your own machine, without Roblox Studio.
+
+- **Atelier is accurate.** Most Roblox alternatives reimplement the engine from
+  scratch and drift from how Roblox actually behaves. Atelier places look and
+  behave just like Roblox, thanks to Anime Vanguards'
+  [ror](https://github.com/Anime-Vanguards/roblox-object-renderer),
+  [ree](https://github.com/Anime-Vanguards/roblox-engine-emulator) and
+  [rur](https://github.com/Anime-Vanguards/roblox-ui-renderer) runtime.
+
+- **Atelier is unintrusive.** It opens instantly, stays out of your way, and
+  does what you expect.
+
+- **Atelier is yours.** Bring the plugins you already use, customize it however
+  you want, and get a better script editor and building tools out of the box.
+
+### Non-Goals
+
+- Be vibe-coded
+
+## Legal Notice
+
+Roblox, Roblox Studio and Luau are trademarks of Roblox Corporation.
+Luduvo is a trademark of Luduvo Corporation. Atelier is an independent project
+and is not affiliated with, sponsored by, or endorsed by Roblox Corporation,
+Luduvo Corporation, or Vortex Interactive LLC.
 
 Copyright (C) 2026 Brooke Nguyen
 
@@ -28,12 +47,3 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
-
-Atelier was made possible, and builds upon
-[Anime Vanguard's](https://github.com/Anime-Vanguards) ror-ree-rur stack.
-
-Roblox and Roblox Studio are trademarks of Roblox Corporation. Luau is a
-trademark of Roblox Corporation. Luduvo is a trademark of Luduvo Corporation.
-This project is not affiliated with, sponsored by, or endorsed by Roblox
-Corporation or Luduvo Corporation. It is an independent project and is not
-a product of Vortex Interactive LLC.

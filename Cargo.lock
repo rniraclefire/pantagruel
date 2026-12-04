@@ -209,6 +209,10 @@ name = "atelier_editor"
 version = "0.1.0"
 
 [[package]]
+name = "atelier_menu"
+version = "0.1.0"
+
+[[package]]
 name = "atelier_place"
 version = "0.1.0"
 
