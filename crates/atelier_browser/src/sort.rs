@@ -35,8 +35,8 @@ impl Sort {
     }
 
     pub fn show(&mut self, ui: &mut egui::Ui) {
-        egui::ComboBox::from_label("Sort")
-            .selected_text(format!("{self}"))
+        egui::ComboBox::from_id_salt("sort")
+            .selected_text(format!("Sort: {self}"))
             .show_ui(ui, |ui| {
                 for sort in Sort::ALL {
                     ui.selectable_value(self, sort, format!("{sort}"));
