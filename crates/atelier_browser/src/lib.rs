@@ -1,5 +1,7 @@
 use crate::recents::{Recents, view::RecentsView};
-use atelier_ui::{button::Button, icons, theme::Theme, toolbar::Toolbar};
+use atelier_ui::{
+    button::Button, context_menu::ContextMenu, icons, theme::Theme, toolbar::Toolbar,
+};
 use log::error;
 use std::path::PathBuf;
 
@@ -26,9 +28,17 @@ impl Browser {
             .show_separator_line(false)
             .show(ctx, |ui| {
                 Toolbar::show(ui, |ui| {
-                    if ui.add(Button::icon_text(icons::PLUS, "Create")).clicked() {
+                    if ui
+                        .add(
+                            Button::default()
+                                .leading_icon(icons::PLUS, icons::Style::Regular)
+                                .text("Create")
+                                .accent(),
+                        )
+                        .clicked()
+                    {
                         open = rfd::FileDialog::default()
-                            .add_filter("Roblox Place", &["rbxl"])
+                            .add_filter("Roblox Studio Document", &["rbxl"])
                             .save_file()
                             .map(|mut path| {
                                 if path.extension().is_none() {
@@ -45,14 +55,25 @@ impl Browser {
                             });
                     }
 
-                    if ui.add(Button::icon_text(icons::FOLDER, "Import")).clicked() {
+                    if ui
+                        .add(
+                            Button::default()
+                                .leading_icon(icons::FOLDER, icons::Style::Regular)
+                                .text("Import"),
+                        )
+                        .clicked()
+                    {
                         open = rfd::FileDialog::default()
-                            .add_filter("Roblox Place", &["rbxl"])
+                            .add_filter("Roblox Studio Document", &["rbxl"])
                             .pick_file();
                     }
 
                     if ui
-                        .add(Button::icon_text(icons::MAGNIFYING_GLASS, "Scan"))
+                        .add(
+                            Button::default()
+                                .leading_icon(icons::MAGNIFYING_GLASS, icons::Style::Regular)
+                                .text("Scan"),
+                        )
                         .clicked()
                         && let Some(folder) = rfd::FileDialog::new().pick_folder()
                     {
@@ -62,10 +83,24 @@ impl Browser {
                     ui.add(self.recents.search());
 
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        ui.add(Button::icon(icons::DOTS_THREE)).context_menu(|ui| {
-                            // TODO: remove all places
-                            // TODO: prune missing places
-                        });
+                        ContextMenu::default().show_on_click(
+                            &ui.add(
+                                Button::default()
+                                    .leading_icon(icons::DOTS_THREE, icons::Style::Regular),
+                            ),
+                            |ui| {
+                                if ui.add(Button::default().text("Prune Missing")).clicked() {
+                                    recents.prune_missing();
+                                }
+
+                                if ui
+                                    .add(Button::default().text("Unlist All Places"))
+                                    .clicked()
+                                {
+                                    recents.places.clear();
+                                }
+                            },
+                        );
 
                         self.recents.sort.show(ui);
                     });

@@ -80,12 +80,24 @@ impl Palette {
         lerp(self.accent, self.background, 0.65)
     }
 
-    pub fn on_accent(&self) -> Color32 {
-        if perceived_lightness(self.accent) > 0.5 {
-            lerp(self.accent, Color32::BLACK, 0.85)
+    pub fn on(&self, fill: Color32) -> Color32 {
+        if perceived_lightness(fill) > 0.5 {
+            lerp(fill, Color32::BLACK, 0.85)
         } else {
             Color32::WHITE
         }
+    }
+
+    pub fn on_accent(&self) -> Color32 {
+        self.on(self.accent)
+    }
+
+    pub fn tone_hovered(&self, color: Color32) -> Color32 {
+        lerp(color, self.text, 0.15)
+    }
+
+    pub fn tone_active(&self, color: Color32) -> Color32 {
+        lerp(color, self.text, 0.3)
     }
 
     pub fn divider(&self) -> Color32 {

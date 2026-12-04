@@ -9,7 +9,7 @@ pub mod view;
 
 #[derive(Default, serde::Serialize, serde::Deserialize)]
 pub struct Recents {
-    places: Vec<place::RecentPlace>,
+    pub places: Vec<place::RecentPlace>,
 }
 
 impl Recents {

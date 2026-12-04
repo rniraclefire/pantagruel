@@ -11,7 +11,8 @@ pub fn ui(ctx: &egui::Context) {
         .frame(egui::Frame::NONE)
         .frame(egui::Frame::NONE)
         .show(ctx, |ui| {
-            let banner = ui.add(CoverImage::new(BACKGROUND, 120.0).align(egui::Align2::CENTER_TOP));
+            let banner =
+                ui.add(CoverImage::new(BACKGROUND, 120.0).align(egui::Align2::CENTER_CENTER));
 
             let wordmark = egui::Image::new(WORDMARK).max_height(72.0);
             if let Some(size) = wordmark.load_and_calc_size(ui, banner.rect.size()) {

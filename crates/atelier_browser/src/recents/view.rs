@@ -2,13 +2,13 @@ use crate::{
     recents::{Recents, place::RecentPlace},
     sort::Sort,
 };
-use atelier_ui::{button::Button, text_field::TextField, theme::Theme};
+use atelier_ui::{button::Button, context_menu::ContextMenu, text_field::TextField, theme::Theme};
 use std::path::PathBuf;
 
 enum Action {
     Open,
     TogglePin,
-    Remove,
+    Unlist,
 }
 
 #[derive(Default)]
@@ -43,26 +43,24 @@ impl RecentsView {
                 action = Some((Action::Open, place.path.clone()));
             }
 
-            response.context_menu(|ui| {
-                ui.spacing_mut().button_padding.x = Theme::of(ui).spacing;
-
-                if ui.add(Button::text("Open")).clicked() {
+            ContextMenu::default().show(&response, |ui| {
+                if ui.add(Button::default().text("Open")).clicked() {
                     action = Some((Action::Open, place.path.clone()));
                 }
 
-                if ui.add(Button::text("Copy Path")).clicked() {
+                if ui.add(Button::default().text("Copy Path")).clicked() {
                     ui.ctx().copy_text(place.path.display().to_string());
                 }
 
                 if ui
-                    .add(Button::text(if place.pinned { "Unpin" } else { "Pin" }))
+                    .add(Button::default().text(if place.pinned { "Unpin" } else { "Pin" }))
                     .clicked()
                 {
                     action = Some((Action::TogglePin, place.path.clone()));
                 }
 
-                if ui.add(Button::text("Remove from Recents")).clicked() {
-                    action = Some((Action::Remove, place.path.clone()));
+                if ui.add(Button::default().text("Unlist")).clicked() {
+                    action = Some((Action::Unlist, place.path.clone()));
                 }
             });
         }
@@ -113,7 +111,7 @@ impl RecentsView {
                 }
                 None
             }
-            (Action::Remove, path) => {
+            (Action::Unlist, path) => {
                 recents.remove(&path);
                 None
             }
