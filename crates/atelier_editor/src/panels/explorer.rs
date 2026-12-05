@@ -92,6 +92,7 @@ impl Explorer {
 
     pub fn show(&mut self, ui: &mut egui::Ui, editor: &mut Editor) {
         ui.spacing_mut().item_spacing.y = 0.0;
+        ui.spacing_mut().interact_size.y = Theme::of(ui).row_height;
 
         Toolbar::show(ui, |ui| {
             ui.add(

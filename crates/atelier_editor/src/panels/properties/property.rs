@@ -1,4 +1,6 @@
-use atelier_ui::{theme::Theme, value_field::ValueField};
+use atelier_ui::theme::Theme;
+
+use crate::panels::properties::value_editor::ValueEditor;
 
 pub struct Property {
     pub label: String,
@@ -29,9 +31,8 @@ impl Property {
         add_contents(&mut child)
     }
 
-    pub fn show(&mut self, ui: &mut egui::Ui) -> egui::Response {
+    pub fn show(&mut self, ui: &mut egui::Ui, editor: &mut crate::Editor) -> egui::Response {
         let theme = Theme::of(ui);
-        let layout = egui::Layout::left_to_right(egui::Align::Center);
 
         let width = (ui.clip_rect().right() - ui.cursor().left()).max(0.0);
         let (row, _) =
@@ -43,7 +44,14 @@ impl Property {
         });
 
         Self::cell(ui, value, |ui| {
-            ui.add_enabled(!self.read_only, &mut ValueField(&mut self.value))
+            ui.add_enabled(
+                !self.read_only,
+                &mut ValueEditor {
+                    label: &self.label,
+                    value: &mut self.value,
+                    editor,
+                },
+            )
         })
     }
 }

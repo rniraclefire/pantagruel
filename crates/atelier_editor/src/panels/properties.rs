@@ -4,6 +4,7 @@ use std::collections::HashSet;
 
 mod collection;
 mod property;
+mod value_editor;
 
 #[derive(Clone, PartialEq, Eq, Hash)]
 enum Node {
@@ -40,7 +41,8 @@ impl Properties {
                 builder.node(
                     egui_ltreeview::NodeBuilder::leaf(Node::Property(property.name)).label_ui(
                         |ui| {
-                            changed = property.show(ui).changed();
+                            ui.spacing_mut().interact_size.y = Theme::of(ui).control_height;
+                            changed = property.show(ui, editor).changed();
                         },
                     ),
                 );
@@ -60,6 +62,7 @@ impl Properties {
 
     pub fn show(&mut self, ui: &mut egui::Ui, editor: &mut Editor) {
         ui.spacing_mut().item_spacing.y = 0.0;
+        ui.spacing_mut().interact_size.y = Theme::of(ui).row_height;
 
         Toolbar::show(ui, |ui| {
             ui.add(

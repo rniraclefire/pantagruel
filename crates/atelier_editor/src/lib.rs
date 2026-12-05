@@ -1,6 +1,7 @@
 use crate::commands::Command;
 use atelier_place::Place;
 
+pub mod chrome;
 pub mod commands;
 pub mod history;
 pub mod panels;

@@ -38,6 +38,7 @@ impl Sort {
         egui::ComboBox::from_id_salt("sort")
             .selected_text(format!("Sort: {self}"))
             .show_ui(ui, |ui| {
+                ui.spacing_mut().item_spacing.y = 0.0;
                 for sort in Sort::ALL {
                     ui.selectable_value(self, sort, format!("{sort}"));
                 }

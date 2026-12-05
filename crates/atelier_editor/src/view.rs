@@ -1,5 +1,6 @@
 use crate::{
     Editor,
+    chrome::{Chrome, title_bar::TitleBar},
     panels::{PanelBehavior, PanelTree, Panels, default_tree, flatten_tabs},
 };
 use atelier_ui::theme::Theme;
@@ -20,14 +21,15 @@ impl EditorView {
     }
 
     pub fn show(&mut self, ctx: &egui::Context) {
-        let theme = Theme::of_ctx(ctx);
+        Chrome::show(ctx, &mut self.editor);
 
+        let theme = Theme::of_ctx(ctx);
         egui::CentralPanel::default()
             .frame(
                 theme
                     .frame()
                     .inner_margin(egui::Margin::ZERO)
-                    .outer_margin(egui::Margin::symmetric(0, theme.divider_margin())),
+                    .outer_margin(egui::Margin::ZERO),
             )
             .show(ctx, |ui| {
                 flatten_tabs(&mut self.panel_tree.tiles);
@@ -35,7 +37,7 @@ impl EditorView {
                     &mut PanelBehavior {
                         editor: &mut self.editor,
                         panels: &mut self.panels,
-                        theme: Theme::of(ui),
+                        theme,
                     },
                     ui,
                 )
